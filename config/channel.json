@@ -1,9 +1,40 @@
 {
   "brand": "AnimeHub",
   "handle": "@animehub.edits_yt",
+  "youtube_channel_id": "UCIHLLsJeqjeDpHDE7AnH5EA",
   "tagline": "ENTER THE WORLD OF ANIME ⚡",
-  "visual_identity": {"style":"vibrant anime edits","palette":["#090b18","#69d4ff","#c18bff","#ff456f"],"logo":"AH"},
-  "formats": {"shorts_thumbnail":"1080x1920","standard_thumbnail":"1280x720"},
-  "content_pillars": ["Anime edits","Character battles","Anime moments","Community comparisons"],
-  "safety": {"publish_automatically":false,"delete_or_unlist":false,"public_comment_replies":false,"schedule_uploads":false}
+  "direction": {
+    "content_mix": "mixed anime edits",
+    "visual_theme": "vibrant",
+    "logo": "AH",
+    "palette": ["#090b18", "#69d4ff", "#c18bff", "#ff456f"]
+  },
+  "formats": {
+    "shorts_thumbnail": "1080x1920",
+    "standard_thumbnail": "1280x720"
+  },
+  "content_pillars": [
+    "Anime edits",
+    "Character battles",
+    "Iconic anime moments",
+    "Community comparisons and polls"
+  ],
+  "thumbnail_workflow": {
+    "repository_path": "thumbnails/",
+    "verify_public_asset_url_before_youtube_update": true
+  },
+  "analytics": {
+    "weekly_review": "Monday 08:00",
+    "timezone": "Asia/Kolkata",
+    "compare_previous_equal_period": true
+  },
+  "safety": {
+    "publish_automatically": false,
+    "delete_or_unlist": false,
+    "public_comment_replies": false,
+    "public_comment_moderation": false,
+    "schedule_uploads": false,
+    "broad_channel_settings_changes": false,
+    "require_separate_confirmation_for_restricted_actions": true
+  }
 }
