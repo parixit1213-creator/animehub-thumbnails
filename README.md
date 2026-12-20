@@ -80,6 +80,10 @@ A secure backend and Google OAuth 2.0 setup are required for those integrations.
 - [Asia country and area directory](data/asia/countries.json)
 
 
+## Anime Universe Explorer 🎌
+- [Anime Universe Explorer guide](docs/ANIME-UNIVERSE-EXPLORER.md)
+- Live title search, popularity and score sorting, format filters, synopsis and catalogue links via AniList on-demand API. No bulk mirroring.
+
 ## Global Knowledge Engine 🌍
 - [Global knowledge architecture](docs/GLOBAL-KNOWLEDGE-ENGINE.md)
 - [Global topic taxonomy](data/global/domains.json)
