@@ -1,22 +1,90 @@
-name: Validate AnimeHub assets
+name: AnimeHub Quality Check
+
 on:
   push:
-    branches: [main]
+    branches:
+      - main
   pull_request:
   workflow_dispatch:
+
 permissions:
   contents: read
+
+concurrency:
+  group: animehub-quality-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   validate:
+    name: Validate Creator Studio
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Validate channel config
-        run: node -e "JSON.parse(require('fs').readFileSync('config/channel.json','utf8')); console.log('channel config: OK')"
-      - name: Check required studio files
-        run: node -e "const fs=require('fs'); for(const p of ['index.html','assets/style.css','assets/app.js','seo/templates.md','community-posts/README.md','analytics/README.md']) { if(!fs.existsSync(p)) throw new Error('Missing '+p); } console.log('required files: OK')"
-      - name: Check HTML entry point
-        run: grep -q 'AnimeHub Creator Studio' index.html
+
+      - name: Validate channel configuration
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const file = 'config/channel.json';
+          if (!fs.existsSync(file)) throw new Error(`Missing required file: ${file}`);
+          const config = JSON.parse(fs.readFileSync(file, 'utf8'));
+          for (const key of ['brand', 'handle', 'tagline', 'formats', 'content_pillars', 'safety']) {
+            if (!(key in config)) throw new Error(`Missing config key: ${key}`);
+          }
+          if (!Array.isArray(config.content_pillars) || config.content_pillars.length === 0) {
+            throw new Error('content_pillars must be a non-empty array');
+          }
+          console.log('Channel config: OK');
+          NODE
+
+      - name: Check required project files
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const required = [
+            'index.html',
+            'assets/style.css',
+            'assets/app.js',
+            'config/channel.json',
+            'seo/templates.md',
+            'community-posts/README.md',
+            'analytics/README.md',
+            'content-calendar/README.md',
+            'thumbnails/README.md'
+          ];
+          const missing = required.filter(file => !fs.existsSync(file));
+          if (missing.length) {
+            console.error('Missing required files:', missing.join(', '));
+            process.exit(1);
+          }
+          console.log(`Required project files: OK (${required.length})`);
+          NODE
+
+      - name: Validate HTML entry point
+        run: |
+          grep -q '<!doctype html>' index.html
+          grep -q '<title>AnimeHub Creator Studio</title>' index.html
+          grep -q 'assets/style.css' index.html
+          grep -q 'assets/app.js' index.html
+          echo "HTML entry point: OK"
+
+      - name: Validate JavaScript syntax
+        run: node --check assets/app.js
+
+      - name: Validate local asset references
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const refs = [...html.matchAll(/(?:src|href)="(assets\/[^"]+)"/g)].map(m => m[1]);
+          const missing = refs.filter(file => !fs.existsSync(file));
+          if (missing.length) throw new Error('Missing referenced assets: ' + missing.join(', '));
+          console.log('Local asset references: OK');
+          NODE
