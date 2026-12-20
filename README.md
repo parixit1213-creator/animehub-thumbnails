@@ -60,3 +60,12 @@ A secure backend and Google OAuth 2.0 setup are required for those integrations.
 - [SEO templates](seo/templates.md)
 - [Analytics notes](analytics/README.md)
 - [Thumbnail library](thumbnails/README.md)
+
+- [AnimeHub master playbook](docs/ANIMEHUB-MASTER-PLAYBOOK.md)
+- [Shorts growth and testing system](docs/SHORTS-GROWTH-SYSTEM.md)
+- [SEO and metadata library](docs/SEO-METADATA-LIBRARY.md)
+- [Analytics decision engine](docs/ANALYTICS-DECISION-ENGINE.md)
+- [Rights, privacy and safety](docs/RIGHTS-PRIVACY-AND-SAFETY.md)
+- [Secure integration architecture](docs/INTEGRATION-ARCHITECTURE.md)
+- [Structured content pillars](data/content-pillars.json)
+- [Shorts performance tracker template](templates/shorts-performance-tracker.csv)
