@@ -4,14 +4,14 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090b18"><link rel="manifest" href="manifest.webmanifest">
 <meta name="description" content="AnimeHub — anime edits, character battles, iconic moments and creator tools.">
-<title>AnimeHub | Anime Edits & Creator Studio</title><link rel="stylesheet" href="assets/style.css">
+<title>AnimeHub | Anime Edits & Creator Studio</title><link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/live-channel.css">
 </head>
 <body>
 <header class="top"><a class="brand" href="./"><span class="mark">AH</span><span>ANIMEHUB <small>ENTER THE WORLD OF ANIME ⚡</small></span></a><div class="topright"><span class="status">ANIME EDITS • SHORTS • COMMUNITY</span><a class="ghost" href="https://www.youtube.com/@animehub.edits_yt" target="_blank" rel="noopener">YouTube ↗</a></div></header>
 <main>
 <section class="hero"><p class="eyebrow">ENTER THE WORLD OF ANIME ⚡</p><h1>Anime moments.<br><em>Maximum impact.</em></h1><p class="sub">Your AnimeHub home for iconic anime edits, character battles, Shorts, fan matchups and creator tools.</p><div class="stats"><div><b>ANIME</b><span>EDITS & MOMENTS</span></div><div><b>SHORTS</b><span>FAST-PACED CONTENT</span></div><div><b>COMMUNITY</b><span>FAN MATCHUPS</span></div></div></section>
 <nav class="tabs" aria-label="Creator tools">
-<button class="tab active" data-tab="dashboard">Overview</button><button class="tab" data-tab="copilot">Astra Copilot</button><button class="tab" data-tab="seo">SEO Studio</button><button class="tab" data-tab="script">Script Lab</button><button class="tab" data-tab="calendar">Content Planner</button><button class="tab" data-tab="community">Community Lab</button><button class="tab" data-tab="assets">Thumbnail Library</button><button class="tab" data-tab="analytics">Analytics</button><button class="tab" data-tab="intelligence">Intelligence</button><button class="tab" data-tab="anime">Anime Universe</button><button class="tab" data-tab="workflow">Workflow</button>
+<button class="tab active" data-tab="dashboard">Overview</button><button class="tab" data-tab="copilot">Astra Copilot</button><button class="tab" data-tab="seo">SEO Studio</button><button class="tab" data-tab="script">Script Lab</button><button class="tab" data-tab="calendar">Content Planner</button><button class="tab" data-tab="community">Community Lab</button><button class="tab" data-tab="assets">Thumbnail Library</button><button class="tab" data-tab="live">Live Channel</button><button class="tab" data-tab="analytics">Analytics</button><button class="tab" data-tab="intelligence">Intelligence</button><button class="tab" data-tab="anime">Anime Universe</button><button class="tab" data-tab="workflow">Workflow</button>
 </nav>
 <section id="dashboard" class="panel active">
 <div class="panelhead"><div><p class="eyebrow">YOUR CREATOR HOME</p><h2>AnimeHub at a glance</h2></div><span class="pill">LOCAL WORKSPACE</span></div>
@@ -59,6 +59,14 @@
 <div class="cards"><article><h3>Shorts artwork</h3><p>1080 × 1920 px · 9:16. Keep the main subject and any text inside a safe central area.</p></article><article><h3>Standard video</h3><p>1280 × 720 px · 16:9. Use one clear focal point and readable text at phone size.</p></article><article><h3>Asset workflow</h3><p>Save the master in thumbnails/, commit it, wait for Actions, then verify the raw URL before applying it to YouTube.</p></article></div>
 <div class="note">Artwork must be original or used with permission. Uploading a file to this repository from the browser is not enabled yet.</div>
 </section>
+<section id="live" class="panel">
+<div class="panelhead"><div><p class="eyebrow">CHANNEL COMMAND CENTER</p><h2>Live Channel Monitor</h2></div><span class="pill" id="liveConnection">NOT CONNECTED</span></div>
+<div class="live-toolbar"><div><b>AnimeHub • @animehub.edits_yt</b><small id="liveUpdated">Waiting for secure YouTube connection</small></div><button id="liveRefresh" class="ghost" disabled>Refresh data</button></div>
+<div class="live-kpis"><article><small>LIVE VIEWS</small><b id="liveViews">—</b></article><article><small>WATCH TIME</small><b id="liveWatch">—</b></article><article><small>SUBSCRIBERS</small><b id="liveSubs">—</b></article><article><small>RECENT UPLOADS</small><b id="liveUploads">—</b></article></div>
+<div class="live-chart-card"><div class="live-chart-head"><div><h3>Channel activity</h3><small>Actual API data will appear here after connection</small></div><span class="live-legend"><i></i> Views</span></div><canvas id="liveGraph" aria-label="Channel views graph; no live data connected" role="img"></canvas><div id="liveEmpty" class="live-empty">No live data yet. Connect your YouTube account through the secure OAuth backend to populate this graph. This screen will never invent channel numbers.</div></div>
+<div class="live-actions"><h3>Channel controls</h3><p>Control actions will appear after OAuth setup. Every publish, privacy change or delete action will ask for separate confirmation.</p><div class="live-control-grid"><div><b>Video metadata</b><small>Title, description, tags</small></div><div><b>Playlists</b><small>Add and organise videos</small></div><div><b>Upload workflow</b><small>Upload and review status</small></div><div><b>Privacy controls</b><small>Private / unlisted / public with confirmation</small></div></div></div>
+<div class="note">24/7 monitoring needs an always-on cloud worker and secure Google OAuth backend. The YouTube API does not expose every metric second-by-second; some analytics are delayed. This GitHub Pages screen is the mobile-ready dashboard shell, not a live connection yet.</div>
+</section>
 <section id="analytics" class="panel">
 <div class="panelhead"><div><p class="eyebrow">MEASURE WHAT MATTERS</p><h2>Analytics & insights</h2></div><span class="pill">LIVE API NOT CONNECTED</span></div>
 <div class="cards"><article><h3>YouTube Studio</h3><p>Inspect views, engaged views, average view duration, viewed-vs-swiped-away, subscribers and returning viewers.</p><a href="https://studio.youtube.com/channel/UCIHLLsJeqjeDpHDE7AnH5EA/analytics" target="_blank" rel="noopener">Open channel analytics ↗</a></article><article><h3>Compare fairly</h3><p>Compare equal date ranges. Judge each Short against your own recent baseline, not one viral outlier.</p></article><article><h3>Weekly review</h3><p>Record top videos, traffic sources, subscriber net change and three experiments for next week.</p></article></div>
@@ -101,5 +109,5 @@
 <div class="note">This checklist is a guide, not an upload integration. Publishing, scheduling, deleting, unlisting, comment replies/moderation and channel-wide settings remain separately confirmed actions.</div>
 </section>
 <footer>ANIMEHUB <span>Built for @animehub.edits_yt · Keep creating ⚡</span></footer>
-</main><script src="assets/app.js"></script><script src="assets/intelligence.js"></script><script src="assets/anime-universe.js"></script><script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));</script>
+</main><script src="assets/app.js"></script><script src="assets/live-channel.js"></script><script src="assets/intelligence.js"></script><script src="assets/anime-universe.js"></script><script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));</script>
 </body></html>
