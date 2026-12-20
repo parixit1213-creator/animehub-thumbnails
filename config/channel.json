@@ -1,0 +1,9 @@
+{
+  "brand": "AnimeHub",
+  "handle": "@animehub.edits_yt",
+  "tagline": "ENTER THE WORLD OF ANIME ⚡",
+  "visual_identity": {"style":"vibrant anime edits","palette":["#090b18","#69d4ff","#c18bff","#ff456f"],"logo":"AH"},
+  "formats": {"shorts_thumbnail":"1080x1920","standard_thumbnail":"1280x720"},
+  "content_pillars": ["Anime edits","Character battles","Anime moments","Community comparisons"],
+  "safety": {"publish_automatically":false,"delete_or_unlist":false,"public_comment_replies":false,"schedule_uploads":false}
+}
