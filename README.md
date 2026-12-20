@@ -90,10 +90,11 @@ A secure backend and Google OAuth 2.0 setup are required for those integrations.
 - [Trusted source registry](data/global/sources.json)
 - [Asia directory baseline](data/asia/countries.json)
 
-The global hub starts with a curated domain taxonomy and source registry. It is not yet a complete world encyclopedia or live AI agent. GitHub Actions validates the structured registries; future domain datasets should be added with provenance, licence, dates and dedicated tests.
+The global hub starts with a curated domain taxonomy and source registry. NEXUS adds multi-source retrieval, but it is not a complete world encyclopedia or live LLM agent. GitHub Actions validates the structured registries; future domain datasets should be added with provenance, licence, dates and dedicated tests.
 
 
 ## World Intelligence OS
+- [NEXUS Knowledge Engine](docs/NEXUS-KNOWLEDGE-ENGINE.md) combines Wikipedia overview search, Wikidata entity discovery and OpenAlex scholarly-work discovery in one evidence-first query.
 - [OS architecture and modules](docs/WORLD-INTELLIGENCE-OS.md)
 - [World Explorer](#) uses on-demand Wikidata search and links to authoritative domain portals.
 - [Anime Universe Explorer](docs/ANIME-UNIVERSE-EXPLORER.md) uses on-demand AniList search.
