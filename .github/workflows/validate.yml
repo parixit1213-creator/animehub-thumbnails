@@ -55,6 +55,8 @@ jobs:
             'assets/style.css',
             'assets/app.js',
             'assets/intelligence.js',
+            'assets/anime-universe.js',
+            'docs/ANIME-UNIVERSE-EXPLORER.md',
             'config/channel.json',
             'seo/templates.md',
             'community-posts/README.md',
@@ -81,11 +83,15 @@ jobs:
           grep -q 'id="workflow"' index.html
           grep -q 'id="intelligence"' index.html
           grep -q 'assets/intelligence.js' index.html
+          grep -q 'id="anime"' index.html
+          grep -q 'assets/anime-universe.js' index.html
           echo "HTML entry point and Creator OS modules: OK"
 
       - name: Validate JavaScript syntax
-        run: node --check assets/app.js
+        run: |
+          node --check assets/app.js
           node --check assets/intelligence.js
+          node --check assets/anime-universe.js
 
       - name: Validate local asset references
         run: |
