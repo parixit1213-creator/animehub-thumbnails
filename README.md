@@ -1,6 +1,6 @@
 # AnimeHub Creator Studio ⚡
 
-A creator command centre for **@animehub.edits_yt**. This project extends the existing repository; it does not create a second repo.
+A complete creator workspace foundation for **@animehub.edits_yt**. This project extends the existing repository; it does not create a second repo.
 
 ## Open the studio
 - **Live Creator Studio:** https://parixit1213-creator.github.io/animehub-thumbnails/
@@ -18,12 +18,14 @@ GitHub Pages is deployed from `main` / repository root. The quality-check workfl
 - Content pillars: anime edits, character battles, iconic moments and audience comparisons.
 
 ## Current Creator Studio modules
-- **SEO Studio:** draft Shorts titles, descriptions and tags in the browser.
-- **Content Planner:** add/remove ideas; data is stored in that browser's localStorage (not synced to GitHub).
+- **Overview:** creator home with quick links and workflow guidance.
+- **SEO Studio:** draft Shorts titles, descriptions, hashtags and tags in the browser.
+- **Content Planner:** add/remove ideas, export/import JSON backups; data stays in that browser's localStorage (not synced to GitHub).
 - **Thumbnail Library:** repository-hosted image assets and naming/format guidance.
-- **Community Posts:** reusable polls and post prompts.
-- **Analytics guide:** secure YouTube Analytics integration plan.
+- **Community Lab:** generate face-off, prediction, rating and next-edit post drafts.
+- **Analytics:** YouTube Studio shortcut and performance review guidance; no live data in this static page.
 - **Quality Check:** GitHub Actions validation on pushes, pull requests and manual runs.
+- **Workflow checklist:** pre-publish quality and rights checks.
 - **Issue templates:** structured thumbnail and SEO requests.
 
 ## Thumbnail workflow
