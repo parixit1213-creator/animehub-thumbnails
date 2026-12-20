@@ -1,0 +1,2 @@
+# Thumbnail asset library
+Organise files by series, then use descriptive names such as `jjk-gojo-vs-sukuna-short-9x16.jpg`. Keep the original master file and export platform-ready copies. Shorts: 1080×1920. Standard videos: 1280×720. Verify image dimensions and preview crop before applying.
