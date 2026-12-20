@@ -11,7 +11,7 @@
 <main>
 <section class="hero"><p class="eyebrow">ENTER THE WORLD OF ANIME ⚡</p><h1>One channel.<br><em>One command center.</em></h1><p class="sub">A focused workspace for AnimeHub: plan smarter, package every Short, organise assets and keep a clear view of what needs attention.</p><div class="stats"><div><b>07</b><span>CREATOR MODULES</span></div><div><b>01</b><span>WORKSPACE</span></div><div><b>∞</b><span>ANIME ENERGY</span></div></div></section>
 <nav class="tabs" aria-label="Creator tools">
-<button class="tab active" data-tab="dashboard">Overview</button><button class="tab" data-tab="copilot">Astra Copilot</button><button class="tab" data-tab="seo">SEO Studio</button><button class="tab" data-tab="script">Script Lab</button><button class="tab" data-tab="calendar">Content Planner</button><button class="tab" data-tab="community">Community Lab</button><button class="tab" data-tab="assets">Thumbnail Library</button><button class="tab" data-tab="analytics">Analytics</button><button class="tab" data-tab="workflow">Workflow</button>
+<button class="tab active" data-tab="dashboard">Overview</button><button class="tab" data-tab="copilot">Astra Copilot</button><button class="tab" data-tab="seo">SEO Studio</button><button class="tab" data-tab="script">Script Lab</button><button class="tab" data-tab="calendar">Content Planner</button><button class="tab" data-tab="community">Community Lab</button><button class="tab" data-tab="assets">Thumbnail Library</button><button class="tab" data-tab="analytics">Analytics</button><button class="tab" data-tab="intelligence">Intelligence</button><button class="tab" data-tab="workflow">Workflow</button>
 </nav>
 <section id="dashboard" class="panel active">
 <div class="panelhead"><div><p class="eyebrow">YOUR CREATOR HOME</p><h2>AnimeHub at a glance</h2></div><span class="pill">LOCAL WORKSPACE</span></div>
@@ -64,6 +64,18 @@
 <div class="cards"><article><h3>YouTube Studio</h3><p>Inspect views, engaged views, average view duration, viewed-vs-swiped-away, subscribers and returning viewers.</p><a href="https://studio.youtube.com/channel/UCIHLLsJeqjeDpHDE7AnH5EA/analytics" target="_blank" rel="noopener">Open channel analytics ↗</a></article><article><h3>Compare fairly</h3><p>Compare equal date ranges. Judge each Short against your own recent baseline, not one viral outlier.</p></article><article><h3>Weekly review</h3><p>Record top videos, traffic sources, subscriber net change and three experiments for next week.</p></article></div>
 <div class="note">The connected ChatGPT analytics workflow is separate from this website. Live dashboard integration requires YouTube Analytics API, OAuth 2.0 and a secure backend.</div>
 </section>
+<section id="intelligence" class="panel">
+<div class="panelhead"><div><p class="eyebrow">TURN PERFORMANCE INTO DECISIONS</p><h2>Creator Intelligence</h2></div><span class="pill">LOCAL DATA VAULT</span></div>
+<p class="muted">Import a YouTube Studio video CSV or add a video manually. Data is stored in this browser only; export regular backups.</p>
+<div class="intel-toolbar"><label class="filelabel">Import YouTube CSV<input id="intelCsv" type="file" accept=".csv,text/csv"></label><button id="intelExport" class="ghost">Export data CSV</button><button id="intelBackup" class="ghost">Backup JSON</button><label class="filelabel">Restore JSON<input id="intelRestore" type="file" accept="application/json"></label></div>
+<div class="intel-form">
+<label>Video title<input id="intelTitle" placeholder="Gojo stops Hanami"></label><label>Published date<input id="intelDate" type="date"></label><label>Views<input id="intelViews" type="number" min="0" placeholder="0"></label><label>Watch time (minutes)<input id="intelWatch" type="number" min="0" step="0.1" placeholder="0"></label><label>Subscribers gained<input id="intelSubs" type="number" min="0" placeholder="0"></label><label>Average view duration (seconds)<input id="intelAvd" type="number" min="0" step="0.1" placeholder="Optional"></label><button id="intelAdd" class="primary">Save video record</button></div>
+<div id="intelStatus" class="fineprint" role="status" aria-live="polite"></div>
+<div class="intel-kpis"><article><small>TOTAL VIEWS</small><b id="intelTotalViews">0</b></article><article><small>WATCH HOURS</small><b id="intelWatchHours">0</b></article><article><small>SUBSCRIBERS GAINED</small><b id="intelTotalSubs">0</b></article><article><small>VIDEOS TRACKED</small><b id="intelCount">0</b></article></div>
+<div class="two intel-lower"><div><h3>Performance ranking</h3><div id="intelRanking" class="output">Import data or add a video to begin.</div></div><div><h3>Decision assistant</h3><div id="intelInsights" class="output">Insights will appear when records are available.</div></div></div>
+<div class="panelhead intel-listhead"><div><p class="eyebrow">YOUR LOCAL DATASET</p><h3>Tracked videos</h3></div><button id="intelClear" class="ghost">Clear dataset</button></div><div id="intelTable" class="intel-table"></div>
+<div class="note">CSV columns vary by YouTube Studio export. The importer recognises common title, views, watch time, subscriber and average-view-duration headers. Verify imported values against Studio. No live YouTube connection is implied.</div>
+</section>
 <section id="workflow" class="panel">
 <div class="panelhead"><div><p class="eyebrow">MAKE THE PROCESS REPEATABLE</p><h2>Upload & quality workflow</h2></div><span class="pill">CHECKLIST</span></div>
 <div class="checklist">
@@ -79,5 +91,5 @@
 <div class="note">This checklist is a guide, not an upload integration. Publishing, scheduling, deleting, unlisting, comment replies/moderation and channel-wide settings remain separately confirmed actions.</div>
 </section>
 <footer>ANIMEHUB CREATOR OS <span>Built for @animehub.edits_yt · Keep creating ⚡</span></footer>
-</main><script src="assets/app.js"></script><script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));</script>
+</main><script src="assets/app.js"></script><script src="assets/intelligence.js"></script><script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));</script>
 </body></html>
