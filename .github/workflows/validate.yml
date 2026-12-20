@@ -1,0 +1,22 @@
+name: Validate AnimeHub assets
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate channel config
+        run: node -e "JSON.parse(require('fs').readFileSync('config/channel.json','utf8')); console.log('channel config: OK')"
+      - name: Check required studio files
+        run: node -e "const fs=require('fs'); for(const p of ['index.html','assets/style.css','assets/app.js','seo/templates.md','community-posts/README.md','analytics/README.md']) { if(!fs.existsSync(p)) throw new Error('Missing '+p); } console.log('required files: OK')"
+      - name: Check HTML entry point
+        run: grep -q 'AnimeHub Creator Studio' index.html
