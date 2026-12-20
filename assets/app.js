@@ -119,7 +119,7 @@ $('makeScript').addEventListener('click', () => {
     : seconds <= 30
       ? ['0–3s: Open with the hook; skip the intro.', '3–10s: Set up the scene in your own words.', '10–23s: Build to the key visual/payoff.', '23–30s: Add a quick reaction or question.']
       : ['0–3s: Strong visual hook.', '3–12s: Give only the context viewers need.', '12–35s: Build the moment with clear pacing.', '35–50s: Deliver the payoff or brief analysis.', 'Final seconds: End with a natural CTA.'];
-  latestScript = [`SCENE: ${scene}`, `FOCUS: ${focus}`, '', `HOOK: ${hooks[style]}`, ...beats, '', `CTA: ${ctas[style]}`, '', 'EDIT NOTES: Use rights-cleared footage/audio; add readable captions; keep cuts purposeful; verify all names and episode details.'].join('\\n');
+  latestScript = [`SCENE: ${scene}`, `FOCUS: ${focus}`, '', `HOOK: ${hooks[style]}`, ...beats, '', `CTA: ${ctas[style]}`, '', 'EDIT NOTES: Use rights-cleared footage/audio; add readable captions; keep cuts purposeful; verify all names and episode details.'].join('\n');
   $('scriptOutput').textContent = latestScript; $('copyScript').disabled = false;
 });
 $('copyScript').addEventListener('click', () => copy(latestScript));
