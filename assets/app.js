@@ -106,3 +106,20 @@ $('makePost').addEventListener('click', () => {
 });
 $('copyPost').addEventListener('click', () => copy(latestPost));
 renderPlans();
+
+let latestScript = '';
+$('makeScript').addEventListener('click', () => {
+  const scene = safeText($('scriptScene').value), focus = safeText($('scriptFocus').value) || 'this character';
+  const seconds = Number($('scriptLength').value), style = $('scriptStyle').value;
+  if (!scene) { $('scriptOutput').textContent = 'Add the exact scene or topic first.'; $('copyScript').disabled = true; return; }
+  const hooks = { hype: 'WAIT… DID YOU SEE THAT?', story: 'Everything changed in this one moment…', fun: 'The confidence level is unreal 😂', analysis: 'Here is why this moment matters:' };
+  const ctas = { hype: 'Who had the better moment? Comment your pick.', story: 'What do you think happens next?', fun: 'Rate this moment out of 10.', analysis: 'Agree or disagree? Explain below.' };
+  const beats = seconds <= 15
+    ? ['0–2s: Start with the strongest visual and hook.', '2–10s: Show the key moment with tight pacing.', '10–15s: End on the payoff and CTA.']
+    : seconds <= 30
+      ? ['0–3s: Open with the hook; skip the intro.', '3–10s: Set up the scene in your own words.', '10–23s: Build to the key visual/payoff.', '23–30s: Add a quick reaction or question.']
+      : ['0–3s: Strong visual hook.', '3–12s: Give only the context viewers need.', '12–35s: Build the moment with clear pacing.', '35–50s: Deliver the payoff or brief analysis.', 'Final seconds: End with a natural CTA.'];
+  latestScript = [`SCENE: ${scene}`, `FOCUS: ${focus}`, '', `HOOK: ${hooks[style]}`, ...beats, '', `CTA: ${ctas[style]}`, '', 'EDIT NOTES: Use rights-cleared footage/audio; add readable captions; keep cuts purposeful; verify all names and episode details.'].join('\\n');
+  $('scriptOutput').textContent = latestScript; $('copyScript').disabled = false;
+});
+$('copyScript').addEventListener('click', () => copy(latestScript));
