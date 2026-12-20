@@ -1,0 +1,28 @@
+name: Short SEO package
+description: Prepare accurate metadata for an AnimeHub Short
+title: "[SEO] "
+labels: ["seo"]
+body:
+  - type: input
+    id: video
+    attributes:
+      label: Short URL or exact scene
+    validations:
+      required: true
+  - type: input
+    id: anime
+    attributes:
+      label: Anime / series
+    validations:
+      required: true
+  - type: input
+    id: hook
+    attributes:
+      label: Main character or hook
+    validations:
+      required: true
+  - type: textarea
+    id: facts
+    attributes:
+      label: Verified details
+      description: Episode, part, language or other details only if verified
