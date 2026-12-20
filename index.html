@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090b18">
+<meta name="theme-color" content="#090b18"><link rel="manifest" href="manifest.webmanifest">
 <meta name="description" content="AnimeHub Creator OS — plan anime Shorts, build metadata, organise thumbnails and track channel workflows.">
 <title>AnimeHub Creator OS</title><link rel="stylesheet" href="assets/style.css">
 </head>
@@ -11,7 +11,7 @@
 <main>
 <section class="hero"><p class="eyebrow">ENTER THE WORLD OF ANIME ⚡</p><h1>One channel.<br><em>One command center.</em></h1><p class="sub">A focused workspace for AnimeHub: plan smarter, package every Short, organise assets and keep a clear view of what needs attention.</p><div class="stats"><div><b>07</b><span>CREATOR MODULES</span></div><div><b>01</b><span>WORKSPACE</span></div><div><b>∞</b><span>ANIME ENERGY</span></div></div></section>
 <nav class="tabs" aria-label="Creator tools">
-<button class="tab active" data-tab="dashboard">Overview</button><button class="tab" data-tab="seo">SEO Studio</button><button class="tab" data-tab="calendar">Content Planner</button><button class="tab" data-tab="community">Community Lab</button><button class="tab" data-tab="assets">Thumbnail Library</button><button class="tab" data-tab="analytics">Analytics</button><button class="tab" data-tab="workflow">Workflow</button>
+<button class="tab active" data-tab="dashboard">Overview</button><button class="tab" data-tab="seo">SEO Studio</button><button class="tab" data-tab="script">Script Lab</button><button class="tab" data-tab="calendar">Content Planner</button><button class="tab" data-tab="community">Community Lab</button><button class="tab" data-tab="assets">Thumbnail Library</button><button class="tab" data-tab="analytics">Analytics</button><button class="tab" data-tab="workflow">Workflow</button>
 </nav>
 <section id="dashboard" class="panel active">
 <div class="panelhead"><div><p class="eyebrow">YOUR CREATOR HOME</p><h2>AnimeHub at a glance</h2></div><span class="pill">LOCAL WORKSPACE</span></div>
@@ -30,6 +30,11 @@
 <div><p class="eyebrow">YOUR METADATA DRAFT</p><div id="output" class="output" aria-live="polite">Fill the details to generate a title, description, hashtags and tags.</div><button id="copyAll" class="ghost" disabled>Copy full package</button></div>
 </div>
 <div class="note">Quality rule: don't invent episode numbers, dub status, character names or Part labels. Hashtags are suggestions, not a guarantee of reach.</div>
+</section>
+<section id="script" class="panel">
+<div class="panelhead"><div><p class="eyebrow">TURN A SCENE INTO A STORY</p><h2>Shorts Script Lab</h2></div><span class="pill">DRAFT ONLY</span></div>
+<div class="two"><div><label>Anime / scene<input id="scriptScene" placeholder="Gojo vs Hanami"></label><label>Character / focus<input id="scriptFocus" placeholder="Gojo"></label><label>Video length<select id="scriptLength"><option value="15">15 seconds</option><option value="30" selected>30 seconds</option><option value="45">45 seconds</option><option value="60">60 seconds</option></select></label><label>Style<select id="scriptStyle"><option value="hype">Hype / intense</option><option value="story">Story / suspense</option><option value="fun">Funny / reaction</option><option value="analysis">Quick analysis</option></select></label><button id="makeScript" class="primary">Generate script outline</button></div><div><p class="eyebrow">SCRIPT OUTLINE</p><div id="scriptOutput" class="output">Enter a scene to create a hook, beat-by-beat outline and CTA.</div><button id="copyScript" class="ghost" disabled>Copy script</button></div></div>
+<div class="note">Use this as an original editing outline. Don't reproduce full copyrighted dialogue or upload full episodes/movie footage without permission.</div>
 </section>
 <section id="calendar" class="panel">
 <div class="panelhead"><div><p class="eyebrow">BUILD A CONSISTENT PIPELINE</p><h2>Content Planner</h2></div><span class="pill">SAVED IN THIS BROWSER</span></div>
@@ -68,5 +73,5 @@
 <div class="note">This checklist is a guide, not an upload integration. Publishing, scheduling, deleting, unlisting, comment replies/moderation and channel-wide settings remain separately confirmed actions.</div>
 </section>
 <footer>ANIMEHUB CREATOR OS <span>Built for @animehub.edits_yt · Keep creating ⚡</span></footer>
-</main><script src="assets/app.js"></script>
+</main><script src="assets/app.js"></script><script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));</script>
 </body></html>
