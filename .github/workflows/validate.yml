@@ -130,3 +130,6 @@ jobs:
           if (missingPanels.length) throw new Error('Navigation tabs without panels: ' + missingPanels.join(', '));
           console.log(`HTML IDs and app bindings: OK (${ids.length} IDs)`);
           NODE
+
+      - name: Validate Asia dataset
+        run: node scripts/validate-asia.js
