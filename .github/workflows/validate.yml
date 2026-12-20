@@ -57,6 +57,8 @@ jobs:
             'assets/intelligence.js',
             'assets/anime-universe.js',
             'assets/world-explorer.js',
+            'assets/nexus-engine.js',
+            'docs/NEXUS-KNOWLEDGE-ENGINE.md',
             'docs/ANIME-UNIVERSE-EXPLORER.md',
             'config/channel.json',
             'seo/templates.md',
@@ -76,7 +78,7 @@ jobs:
       - name: Validate HTML entry point
         run: |
           grep -q '<!doctype html>' index.html
-          grep -q '<title>AnimeHub Creator OS</title>' index.html
+          grep -q '<title>World Intelligence OS | AnimeHub</title>' index.html
           grep -q 'assets/style.css' index.html
           grep -q 'assets/app.js' index.html
           grep -q 'id="community"' index.html
@@ -88,6 +90,8 @@ jobs:
           grep -q 'assets/anime-universe.js' index.html
           grep -q 'id="world"' index.html
           grep -q 'assets/world-explorer.js' index.html
+          grep -q 'id="nexus"' index.html
+          grep -q 'assets/nexus-engine.js' index.html
           echo "HTML entry point and Creator OS modules: OK"
 
       - name: Validate JavaScript syntax
@@ -96,6 +100,7 @@ jobs:
           node --check assets/intelligence.js
           node --check assets/anime-universe.js
           node --check assets/world-explorer.js
+          node --check assets/nexus-engine.js
 
       - name: Validate local asset references
         run: |
