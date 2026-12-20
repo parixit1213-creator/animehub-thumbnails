@@ -11,7 +11,7 @@
 <main>
 <section class="hero"><p class="eyebrow">ENTER THE WORLD OF ANIME ⚡</p><h1>One channel.<br><em>One command center.</em></h1><p class="sub">A focused workspace for AnimeHub: plan smarter, package every Short, organise assets and keep a clear view of what needs attention.</p><div class="stats"><div><b>07</b><span>CREATOR MODULES</span></div><div><b>01</b><span>WORKSPACE</span></div><div><b>∞</b><span>ANIME ENERGY</span></div></div></section>
 <nav class="tabs" aria-label="Creator tools">
-<button class="tab active" data-tab="dashboard">Overview</button><button class="tab" data-tab="copilot">Astra Copilot</button><button class="tab" data-tab="seo">SEO Studio</button><button class="tab" data-tab="script">Script Lab</button><button class="tab" data-tab="calendar">Content Planner</button><button class="tab" data-tab="community">Community Lab</button><button class="tab" data-tab="assets">Thumbnail Library</button><button class="tab" data-tab="analytics">Analytics</button><button class="tab" data-tab="intelligence">Intelligence</button><button class="tab" data-tab="workflow">Workflow</button>
+<button class="tab active" data-tab="dashboard">Overview</button><button class="tab" data-tab="copilot">Astra Copilot</button><button class="tab" data-tab="seo">SEO Studio</button><button class="tab" data-tab="script">Script Lab</button><button class="tab" data-tab="calendar">Content Planner</button><button class="tab" data-tab="community">Community Lab</button><button class="tab" data-tab="assets">Thumbnail Library</button><button class="tab" data-tab="analytics">Analytics</button><button class="tab" data-tab="intelligence">Intelligence</button><button class="tab" data-tab="anime">Anime Universe</button><button class="tab" data-tab="workflow">Workflow</button>
 </nav>
 <section id="dashboard" class="panel active">
 <div class="panelhead"><div><p class="eyebrow">YOUR CREATOR HOME</p><h2>AnimeHub at a glance</h2></div><span class="pill">LOCAL WORKSPACE</span></div>
@@ -76,6 +76,14 @@
 <div class="panelhead intel-listhead"><div><p class="eyebrow">YOUR LOCAL DATASET</p><h3>Tracked videos</h3></div><button id="intelClear" class="ghost">Clear dataset</button></div><div id="intelTable" class="intel-table"></div>
 <div class="note">CSV columns vary by YouTube Studio export. The importer recognises common title, views, watch time, subscriber and average-view-duration headers. Verify imported values against Studio. No live YouTube connection is implied.</div>
 </section>
+<section id="anime" class="panel">
+<div class="panelhead"><div><p class="eyebrow">GLOBAL ANIME KNOWLEDGE • LIVE LOOKUP</p><h2>Anime Universe Explorer</h2></div><span class="pill">ON-DEMAND DATA</span></div>
+<p class="muted">Search anime titles across a large public catalogue. Results load when you search; this app does not bulk-copy or permanently store the catalogue.</p>
+<div class="anime-search"><label>Search anime title<input id="animeQuery" type="search" maxlength="100" placeholder="e.g. Jujutsu Kaisen, Naruto, Frieren"></label><label>Format<select id="animeFormat"><option value="">Any format</option><option value="TV">TV</option><option value="MOVIE">Movie</option><option value="OVA">OVA</option><option value="ONA">ONA</option><option value="SPECIAL">Special</option></select></label><label>Sort<select id="animeSort"><option value="SEARCH_MATCH">Best match</option><option value="POPULARITY_DESC">Most popular</option><option value="SCORE_DESC">Highest rated</option><option value="TRENDING_DESC">Trending</option><option value="START_DATE_DESC">Newest first</option></select></label><button id="animeSearch" class="primary">Search anime ↗</button></div>
+<div class="anime-toolbar"><button id="animeTrending" class="ghost">Popular anime</button><button id="animeClear" class="ghost">Clear results</button><span id="animeStatus" class="fineprint" role="status" aria-live="polite">Search to load current catalogue data.</span></div>
+<div id="animeResults" class="anime-results" aria-live="polite"></div>
+<div class="note">Data provider: AniList public GraphQL API. Results are on-demand and subject to provider availability, rate limits and terms. Catalogue entries may include mature themes; this explorer filters adult-tagged results. Always verify release, dub and availability details independently.</div>
+</section>
 <section id="workflow" class="panel">
 <div class="panelhead"><div><p class="eyebrow">MAKE THE PROCESS REPEATABLE</p><h2>Upload & quality workflow</h2></div><span class="pill">CHECKLIST</span></div>
 <div class="checklist">
@@ -91,5 +99,5 @@
 <div class="note">This checklist is a guide, not an upload integration. Publishing, scheduling, deleting, unlisting, comment replies/moderation and channel-wide settings remain separately confirmed actions.</div>
 </section>
 <footer>ANIMEHUB CREATOR OS <span>Built for @animehub.edits_yt · Keep creating ⚡</span></footer>
-</main><script src="assets/app.js"></script><script src="assets/intelligence.js"></script><script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));</script>
+</main><script src="assets/app.js"></script><script src="assets/intelligence.js"></script><script src="assets/anime-universe.js"></script><script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));</script>
 </body></html>
