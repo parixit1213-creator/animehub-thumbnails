@@ -54,6 +54,7 @@ jobs:
             'sw.js',
             'assets/style.css',
             'assets/app.js',
+            'assets/intelligence.js',
             'config/channel.json',
             'seo/templates.md',
             'community-posts/README.md',
@@ -78,10 +79,13 @@ jobs:
           grep -q 'id="community"' index.html
           grep -q 'id="analytics"' index.html
           grep -q 'id="workflow"' index.html
+          grep -q 'id="intelligence"' index.html
+          grep -q 'assets/intelligence.js' index.html
           echo "HTML entry point and Creator OS modules: OK"
 
       - name: Validate JavaScript syntax
         run: node --check assets/app.js
+          node --check assets/intelligence.js
 
       - name: Validate local asset references
         run: |
