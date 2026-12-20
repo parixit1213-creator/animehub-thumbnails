@@ -11,7 +11,7 @@ for (const r of data.records) {
     if (!r[k]) throw new Error('Missing ' + k + ' for ' + r.name);
   }
   if (!/^[A-Z]{3}$/.test(r.iso_alpha3)) throw new Error('Invalid ISO alpha-3: ' + r.iso_alpha3);
-  if (!/^\\d{3}$/.test(r.un_m49_code)) throw new Error('Invalid M49 code: ' + r.un_m49_code);
+  if (!/^\d{3}$/.test(r.un_m49_code)) throw new Error('Invalid M49 code: ' + r.un_m49_code);
   if (codes.has(r.iso_alpha3)) throw new Error('Duplicate ISO code: ' + r.iso_alpha3);
   if (names.has(r.name)) throw new Error('Duplicate name: ' + r.name);
   codes.add(r.iso_alpha3); names.add(r.name);
