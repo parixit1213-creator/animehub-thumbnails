@@ -84,17 +84,6 @@ A secure backend and Google OAuth 2.0 setup are required for those integrations.
 - [Anime Universe Explorer guide](docs/ANIME-UNIVERSE-EXPLORER.md)
 - Live title search, popularity and score sorting, format filters, synopsis and catalogue links via AniList on-demand API. No bulk mirroring.
 
-## Global Knowledge Engine 🌍
-- [Global knowledge architecture](docs/GLOBAL-KNOWLEDGE-ENGINE.md)
-- [Global topic taxonomy](data/global/domains.json)
-- [Trusted source registry](data/global/sources.json)
-- [Asia directory baseline](data/asia/countries.json)
-
-The global hub starts with a curated domain taxonomy and source registry. NEXUS adds multi-source retrieval, but it is not a complete world encyclopedia or live LLM agent. GitHub Actions validates the structured registries; future domain datasets should be added with provenance, licence, dates and dedicated tests.
-
-
-## World Intelligence OS
-- [NEXUS Knowledge Engine](docs/NEXUS-KNOWLEDGE-ENGINE.md) combines Wikipedia overview search, Wikidata entity discovery and OpenAlex scholarly-work discovery in one evidence-first query.
-- [OS architecture and modules](docs/WORLD-INTELLIGENCE-OS.md)
-- [World Explorer](#) uses on-demand Wikidata search and links to authoritative domain portals.
+## AnimeHub focus 🎌
+## Creator Studio
 - [Anime Universe Explorer](docs/ANIME-UNIVERSE-EXPLORER.md) uses on-demand AniList search.
