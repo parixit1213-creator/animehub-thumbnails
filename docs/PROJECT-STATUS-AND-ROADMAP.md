@@ -32,7 +32,7 @@ Latest validated quality workflow commit: dc4f731eac38ce00352763c59819863edc64c6
 - Duplicate HTML IDs: PASS
 - JavaScript-to-HTML ID references: PASS
 Latest Pages build and deployment run: https://github.com/parixit1213-creator/animehub-thumbnails/actions/runs/50689408545
-Quality workflow run: https://github.com/github? not-used
+Quality workflow run: https://github.com/parixit1213-creator/animehub-thumbnails/actions/runs/50689409430
 
 A passing CI run is not proof that every browser/device interaction is bug-free. Manual mobile testing and integration testing remain necessary.
 
