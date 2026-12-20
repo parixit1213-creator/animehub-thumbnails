@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090b18"><link rel="manifest" href="manifest.webmanifest">
-<meta name="description" content="World Intelligence OS — explore world knowledge, anime catalogues and creator intelligence.">
-<title>World Intelligence OS | AnimeHub</title><link rel="stylesheet" href="assets/style.css">
+<meta name="description" content="AnimeHub — anime edits, character battles, iconic moments and creator tools.">
+<title>AnimeHub | Anime Edits & Creator Studio</title><link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<header class="top"><a class="brand" href="./"><span class="mark">AH</span><span>WORLD INTELLIGENCE <small>OS • ANIMEHUB EDITION</small></span></a><div class="topright"><span class="status">GLOBAL KNOWLEDGE SYSTEM</span><a class="ghost" href="https://www.youtube.com/@animehub.edits_yt" target="_blank" rel="noopener">YouTube ↗</a></div></header>
+<header class="top"><a class="brand" href="./"><span class="mark">AH</span><span>ANIMEHUB <small>ENTER THE WORLD OF ANIME ⚡</small></span></a><div class="topright"><span class="status">ANIME EDITS • SHORTS • COMMUNITY</span><a class="ghost" href="https://www.youtube.com/@animehub.edits_yt" target="_blank" rel="noopener">YouTube ↗</a></div></header>
 <main>
-<section class="hero"><p class="eyebrow">WORLD KNOWLEDGE • ANIME • CREATOR INTELLIGENCE</p><h1>Explore more.<br><em>Understand everything.</em></h1><p class="sub">One modular OS for global knowledge discovery, anime catalogue search and AnimeHub creator operations. Live lookups where supported; verified datasets where available.</p><div class="stats"><div><b>12</b><span>KNOWLEDGE DOMAINS</span></div><div><b>50</b><span>ASIA M49 ENTRIES</span></div><div><b>∞</b><span>DISCOVERY SPACE</span></div></div></section>
+<section class="hero"><p class="eyebrow">ENTER THE WORLD OF ANIME ⚡</p><h1>Anime moments.<br><em>Maximum impact.</em></h1><p class="sub">Your AnimeHub home for iconic anime edits, character battles, Shorts, fan matchups and creator tools.</p><div class="stats"><div><b>ANIME</b><span>EDITS & MOMENTS</span></div><div><b>SHORTS</b><span>FAST-PACED CONTENT</span></div><div><b>COMMUNITY</b><span>FAN MATCHUPS</span></div></div></section>
 <nav class="tabs" aria-label="Creator tools">
-<button class="tab active" data-tab="dashboard">Overview</button><button class="tab" data-tab="copilot">Astra Copilot</button><button class="tab" data-tab="seo">SEO Studio</button><button class="tab" data-tab="script">Script Lab</button><button class="tab" data-tab="calendar">Content Planner</button><button class="tab" data-tab="community">Community Lab</button><button class="tab" data-tab="assets">Thumbnail Library</button><button class="tab" data-tab="analytics">Analytics</button><button class="tab" data-tab="intelligence">Intelligence</button><button class="tab" data-tab="anime">Anime Universe</button><button class="tab" data-tab="world">World Explorer</button><button class="tab" data-tab="nexus">NEXUS AI</button><button class="tab" data-tab="workflow">Workflow</button>
+<button class="tab active" data-tab="dashboard">Overview</button><button class="tab" data-tab="copilot">Astra Copilot</button><button class="tab" data-tab="seo">SEO Studio</button><button class="tab" data-tab="script">Script Lab</button><button class="tab" data-tab="calendar">Content Planner</button><button class="tab" data-tab="community">Community Lab</button><button class="tab" data-tab="assets">Thumbnail Library</button><button class="tab" data-tab="analytics">Analytics</button><button class="tab" data-tab="intelligence">Intelligence</button><button class="tab" data-tab="anime">Anime Universe</button><button class="tab" data-tab="workflow">Workflow</button>
 </nav>
 <section id="dashboard" class="panel active">
 <div class="panelhead"><div><p class="eyebrow">YOUR CREATOR HOME</p><h2>AnimeHub at a glance</h2></div><span class="pill">LOCAL WORKSPACE</span></div>
@@ -84,23 +84,8 @@
 <div id="animeResults" class="anime-results" aria-live="polite"></div>
 <div class="note">Data provider: AniList public GraphQL API. Results are on-demand and subject to provider availability, rate limits and terms. Catalogue entries may include mature themes; this explorer filters adult-tagged results. Always verify release, dub and availability details independently.</div>
 </section>
-<section id="world" class="panel">
-<div class="panelhead"><div><p class="eyebrow">GLOBAL KNOWLEDGE DISCOVERY</p><h2>World Explorer</h2></div><span class="pill">LIVE ENTITY LOOKUP</span></div>
-<p class="muted">Search people, places, concepts, inventions, organisations and historical topics using Wikidata's public search API. Domain shortcuts connect to trusted primary data sources.</p>
-<div class="world-search"><label>What do you want to explore?<input id="worldQuery" type="search" maxlength="120" placeholder="e.g. Himalayas, Albert Einstein, photosynthesis"></label><button id="worldSearch" class="primary">Explore ↗</button></div>
-<div class="world-domains" id="worldDomains"></div>
-<div id="worldStatus" class="fineprint" role="status" aria-live="polite">Search a topic or choose a knowledge domain.</div>
-<div id="worldResults" class="world-results" aria-live="polite"></div>
-<div class="note">Wikidata is a community-maintained knowledge graph, not an authority for every claim. Use linked references and primary sources for important facts. This explorer performs on-demand searches; it does not copy the entire world knowledge graph into this repository.</div>
-</section>
-<section id="nexus" class="panel">
-<div class="panelhead"><div><p class="eyebrow">MULTI-SOURCE RESEARCH INTELLIGENCE</p><h2>NEXUS Knowledge Engine</h2></div><span class="pill">EVIDENCE-FIRST AI LAYER</span></div>
-<p class="muted">One query searches an encyclopedia overview, a structured knowledge graph and scholarly research. Every result keeps its source visible.</p>
-<div class="world-search"><label>Ask a research question or enter a topic<input id="nexusQuery" type="search" maxlength="160" placeholder="e.g. How do monsoons form?"></label><button id="nexusRun" class="primary">Run NEXUS ↗</button></div>
-<div id="nexusStatus" class="fineprint" role="status" aria-live="polite">Ready • Wikipedia + Wikidata + OpenAlex</div>
-<div id="nexusResults" class="world-results" aria-live="polite"></div>
-<div class="note">NEXUS is a multi-source retrieval engine, not a live large-language model. It does not invent a combined answer. Check dates, references and original sources before relying on a result. Never enter passwords or confidential information.</div>
-</section>
+
+
 <section id="workflow" class="panel">
 <div class="panelhead"><div><p class="eyebrow">MAKE THE PROCESS REPEATABLE</p><h2>Upload & quality workflow</h2></div><span class="pill">CHECKLIST</span></div>
 <div class="checklist">
@@ -115,6 +100,6 @@
 </div>
 <div class="note">This checklist is a guide, not an upload integration. Publishing, scheduling, deleting, unlisting, comment replies/moderation and channel-wide settings remain separately confirmed actions.</div>
 </section>
-<footer>WORLD INTELLIGENCE OS <span>Built for @animehub.edits_yt · Keep creating ⚡</span></footer>
-</main><script src="assets/app.js"></script><script src="assets/intelligence.js"></script><script src="assets/anime-universe.js"></script><script src="assets/world-explorer.js"></script><script src="assets/nexus-engine.js"></script><script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));</script>
+<footer>ANIMEHUB <span>Built for @animehub.edits_yt · Keep creating ⚡</span></footer>
+</main><script src="assets/app.js"></script><script src="assets/intelligence.js"></script><script src="assets/anime-universe.js"></script><script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));</script>
 </body></html>
