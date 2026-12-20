@@ -93,3 +93,36 @@ jobs:
           if (missing.length) throw new Error('Missing referenced assets: ' + missing.join(', '));
           console.log('Local asset references: OK');
           NODE
+
+      - name: Validate service worker syntax
+        run: node --check sw.js
+
+      - name: Validate web app manifest
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const manifest = JSON.parse(fs.readFileSync('manifest.webmanifest', 'utf8'));
+          for (const key of ['name', 'short_name', 'start_url', 'scope', 'display']) {
+            if (!manifest[key]) throw new Error(`Manifest is missing ${key}`);
+          }
+          if (manifest.display !== 'standalone') throw new Error('Manifest display must be standalone');
+          console.log('Web app manifest: OK');
+          NODE
+
+      - name: Validate HTML IDs and app bindings
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const js = fs.readFileSync('assets/app.js', 'utf8');
+          const ids = [...html.matchAll(/\\bid="([^"]+)"/g)].map(match => match[1]);
+          const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
+          if (duplicates.length) throw new Error('Duplicate HTML IDs: ' + [...new Set(duplicates)].join(', '));
+          const referenced = [...js.matchAll(/\\$\\(['"]([^'"]+)['"]\\)/g)].map(match => match[1]);
+          const missing = [...new Set(referenced)].filter(id => !ids.includes(id));
+          if (missing.length) throw new Error('JavaScript references missing HTML IDs: ' + missing.join(', '));
+          const tabs = [...html.matchAll(/data-tab="([^"]+)"/g)].map(match => match[1]);
+          const missingPanels = tabs.filter(id => !ids.includes(id));
+          if (missingPanels.length) throw new Error('Navigation tabs without panels: ' + missingPanels.join(', '));
+          console.log(`HTML IDs and app bindings: OK (${ids.length} IDs)`);
+          NODE
