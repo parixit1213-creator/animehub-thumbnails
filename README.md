@@ -69,3 +69,7 @@ A secure backend and Google OAuth 2.0 setup are required for those integrations.
 - [Secure integration architecture](docs/INTEGRATION-ARCHITECTURE.md)
 - [Structured content pillars](data/content-pillars.json)
 - [Shorts performance tracker template](templates/shorts-performance-tracker.csv)
+
+- [Context archive and historical channel data](docs/ANIMEHUB-CONTEXT-ARCHIVE.md)
+- [Project status and engineering roadmap](docs/PROJECT-STATUS-AND-ROADMAP.md)
+- [Creator operating checklist](docs/OPERATIONS-CHECKLIST.md)
