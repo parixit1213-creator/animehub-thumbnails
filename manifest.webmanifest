@@ -1,0 +1,11 @@
+{
+  "name": "AnimeHub Creator OS",
+  "short_name": "AnimeHub",
+  "description": "AnimeHub creator planning and editing workspace",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090b18",
+  "theme_color": "#090b18",
+  "icons": []
+}
