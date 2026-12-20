@@ -1,10 +1,72 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090b18"><title>AnimeHub Creator Studio</title><link rel="stylesheet" href="assets/style.css"></head>
-<body><header class="top"><a class="brand" href="./"><span class="mark">AH</span><span>ANIMEHUB <small>CREATOR STUDIO</small></span></a><span class="status">LOCAL-FIRST • V1</span></header>
-<main><section class="hero"><p class="eyebrow">ENTER THE WORLD OF ANIME ⚡</p><h1>Your channel.<br><em>Your command center.</em></h1><p class="sub">Plan content, draft stronger metadata and keep creative assets organised.</p><div class="stats"><div><b>01</b><span>SEO WORKBENCH</span></div><div><b>02</b><span>CONTENT PLANNER</span></div><div><b>03</b><span>ASSET LIBRARY</span></div></div></section>
-<nav class="tabs"><button class="tab active" data-tab="seo">SEO Studio</button><button class="tab" data-tab="calendar">Content Planner</button><button class="tab" data-tab="assets">Thumbnail Library</button><button class="tab" data-tab="guide">Analytics & Automation</button></nav>
-<section id="seo" class="panel active"><div class="panelhead"><div><p class="eyebrow">PUBLISH WITH INTENT</p><h2>Shorts SEO builder</h2></div><span class="pill">DRAFT ONLY</span></div><label>Video topic / scene<input id="topic" placeholder="e.g. Gojo vs Sukuna — domain clash"></label><label>Anime / series<input id="series" placeholder="e.g. Jujutsu Kaisen"></label><label>Character / hook<input id="hook" placeholder="e.g. Gojo's limitless power"></label><div class="actions"><button id="generate" class="primary">Generate SEO pack ↗</button><button id="clear" class="ghost">Clear</button></div><div id="output" class="output" aria-live="polite"><p class="muted">Your title, description and tags will appear here.</p></div></section>
-<section id="calendar" class="panel"><div class="panelhead"><div><p class="eyebrow">STAY CONSISTENT</p><h2>Content planner</h2></div><span class="pill">BROWSER SAVED</span></div><div class="planner"><input id="planTitle" placeholder="Video idea / episode / edit"><input id="planDate" type="date"><select id="planType"><option>Short</option><option>Community Post</option><option>Long Video</option></select><button id="addPlan" class="primary">Add to plan</button></div><div id="plans" class="plans"></div></section>
-<section id="assets" class="panel"><div class="panelhead"><div><p class="eyebrow">VISUAL IDENTITY</p><h2>Thumbnail library</h2></div><span class="pill">GITHUB ASSETS</span></div><p class="muted">Existing repository images and folders are listed below. Add future artwork under <code>thumbnails/</code> using clear anime and video names.</p><div class="asset"><div class="asseticon">⚔️</div><div><b>Obito vs Itachi</b><small>obito-vs-itachi-thumbnail.jpg</small></div><a href="obito-vs-itachi-thumbnail.jpg">Open ↗</a></div><div class="note">Recommended formats: Shorts 1080×1920 (9:16) • Standard videos 1280×720 (16:9). Check rights before using anime footage or artwork.</div></section>
-<section id="guide" class="panel"><div class="panelhead"><div><p class="eyebrow">MEASURE • IMPROVE • REPEAT</p><h2>Analytics & automation</h2></div><span class="pill">CONNECTOR REQUIRED</span></div><div class="cards"><article><h3>Live analytics</h3><p>Connect YouTube Analytics through an approved API/connector to show current views, retention, subscribers and top Shorts. This page does not currently fetch live channel data.</p></article><article><h3>GitHub Actions</h3><p>Repository checks validate the channel config and content files whenever changes are pushed.</p></article><article><h3>Publishing safety</h3><p>This studio only drafts and organises. It does not publish, delete, unlist, schedule videos or reply to comments.</p></article></div></section>
-<footer>ANIMEHUB CREATOR STUDIO <span>Built for creators • Keep creating ⚡</span></footer></main><script src="assets/app.js"></script></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090b18">
+<meta name="description" content="AnimeHub Creator OS — plan anime Shorts, build metadata, organise thumbnails and track channel workflows.">
+<title>AnimeHub Creator OS</title><link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="./"><span class="mark">AH</span><span>ANIMEHUB <small>CREATOR OS</small></span></a><div class="topright"><span class="status">CREATOR WORKSPACE</span><a class="ghost" href="https://www.youtube.com/@animehub.edits_yt" target="_blank" rel="noopener">YouTube ↗</a></div></header>
+<main>
+<section class="hero"><p class="eyebrow">ENTER THE WORLD OF ANIME ⚡</p><h1>One channel.<br><em>One command center.</em></h1><p class="sub">A focused workspace for AnimeHub: plan smarter, package every Short, organise assets and keep a clear view of what needs attention.</p><div class="stats"><div><b>07</b><span>CREATOR MODULES</span></div><div><b>01</b><span>WORKSPACE</span></div><div><b>∞</b><span>ANIME ENERGY</span></div></div></section>
+<nav class="tabs" aria-label="Creator tools">
+<button class="tab active" data-tab="dashboard">Overview</button><button class="tab" data-tab="seo">SEO Studio</button><button class="tab" data-tab="calendar">Content Planner</button><button class="tab" data-tab="community">Community Lab</button><button class="tab" data-tab="assets">Thumbnail Library</button><button class="tab" data-tab="analytics">Analytics</button><button class="tab" data-tab="workflow">Workflow</button>
+</nav>
+<section id="dashboard" class="panel active">
+<div class="panelhead"><div><p class="eyebrow">YOUR CREATOR HOME</p><h2>AnimeHub at a glance</h2></div><span class="pill">LOCAL WORKSPACE</span></div>
+<div class="cards">
+<article><span class="eyebrow">01 / DISCOVER</span><h3>Find the next hook</h3><p>Check current anime conversation and audience interests before choosing a scene. Don't label a topic trending without checking it.</p><a href="https://trends.google.com/trends/" target="_blank" rel="noopener">Google Trends ↗</a></article>
+<article><span class="eyebrow">02 / PACKAGE</span><h3>Make every Short clear</h3><p>Build an accurate title, description, tags and hashtags that match the exact clip.</p><button class="textbutton" data-goto="seo">Open SEO Studio →</button></article>
+<article><span class="eyebrow">03 / PLAN</span><h3>Keep a repeatable rhythm</h3><p>Store ideas and upcoming content in this browser. Export a backup so the plan isn't lost.</p><button class="textbutton" data-goto="calendar">Open Planner →</button></article>
+<article><span class="eyebrow">04 / IMPROVE</span><h3>Learn from the numbers</h3><p>Use YouTube Studio analytics and compare each Short against your own channel baseline.</p><a href="https://studio.youtube.com/channel/UCIHLLsJeqjeDpHDE7AnH5EA/analytics" target="_blank" rel="noopener">Open YouTube Analytics ↗</a></article>
+</div>
+<div class="note">This is a static GitHub Pages workspace. Browser tools work locally; live YouTube account data and write actions require a secure backend and Google OAuth integration.</div>
+</section>
+<section id="seo" class="panel">
+<div class="panelhead"><div><p class="eyebrow">PACKAGE THE MOMENT</p><h2>Shorts SEO Studio</h2></div><span class="pill">DRAFT ONLY</span></div>
+<div class="two">
+<div><label>Anime / series<input id="series" placeholder="Jujutsu Kaisen"></label><label>Exact scene or topic<input id="topic" placeholder="Gojo stops Hanami"></label><label>Main character(s)<input id="characters" placeholder="Gojo, Hanami"></label><label>Hook / angle<input id="hook" placeholder="One move changed everything"></label><label>Part / episode (optional)<input id="part" placeholder="Only if verified"></label><label>Language (optional)<input id="language" placeholder="Hindi Dub / Japanese / no claim"></label><button id="generate" class="primary">Build SEO package ↗</button></div>
+<div><p class="eyebrow">YOUR METADATA DRAFT</p><div id="output" class="output" aria-live="polite">Fill the details to generate a title, description, hashtags and tags.</div><button id="copyAll" class="ghost" disabled>Copy full package</button></div>
+</div>
+<div class="note">Quality rule: don't invent episode numbers, dub status, character names or Part labels. Hashtags are suggestions, not a guarantee of reach.</div>
+</section>
+<section id="calendar" class="panel">
+<div class="panelhead"><div><p class="eyebrow">BUILD A CONSISTENT PIPELINE</p><h2>Content Planner</h2></div><span class="pill">SAVED IN THIS BROWSER</span></div>
+<div class="planner"><input id="planTitle" placeholder="Idea / video / scene"><input id="planDate" type="date"><select id="planType"><option>Short</option><option>Community Post</option><option>Long Video</option><option>Research</option></select><button id="addPlan" class="primary">Add idea</button></div>
+<div class="actions"><button id="exportPlans" class="ghost">Export backup (JSON)</button><label class="filelabel">Import backup<input id="importPlans" type="file" accept="application/json"></label><button id="clearPlans" class="ghost">Clear all</button></div>
+<div id="plans" class="plans"></div>
+</section>
+<section id="community" class="panel">
+<div class="panelhead"><div><p class="eyebrow">TURN VIEWERS INTO PARTICIPANTS</p><h2>Community Lab</h2></div><span class="pill">DRAFTS ONLY</span></div>
+<div class="two"><div><label>Post type<select id="postType"><option value="faceoff">Character face-off</option><option value="prediction">Prediction</option><option value="rating">Fan rating</option><option value="choice">Next edit choice</option></select></label><label>Character / topic A<input id="postA" placeholder="Gojo"></label><label>Character / topic B<input id="postB" placeholder="Sukuna"></label><label>Extra context<input id="postExtra" placeholder="Domain Expansion showdown"></label><button id="makePost" class="primary">Create post draft</button></div><div><p class="eyebrow">COMMUNITY POST PREVIEW</p><div id="postOutput" class="output">Your community post will appear here.</div><button id="copyPost" class="ghost" disabled>Copy post</button></div></div>
+<div class="note">This tool creates text drafts only. Review images, facts and wording before publishing in YouTube Studio.</div>
+</section>
+<section id="assets" class="panel">
+<div class="panelhead"><div><p class="eyebrow">KEEP THE VISUAL IDENTITY CONSISTENT</p><h2>Thumbnail Library</h2></div><span class="pill">REPOSITORY ASSETS</span></div>
+<div class="asset"><div class="asseticon">⚔️</div><div><b>Obito vs Itachi</b><small>obito-vs-itachi-thumbnail.jpg</small></div><a href="obito-vs-itachi-thumbnail.jpg">Open image ↗</a></div>
+<div class="cards"><article><h3>Shorts artwork</h3><p>1080 × 1920 px · 9:16. Keep the main subject and any text inside a safe central area.</p></article><article><h3>Standard video</h3><p>1280 × 720 px · 16:9. Use one clear focal point and readable text at phone size.</p></article><article><h3>Asset workflow</h3><p>Save the master in thumbnails/, commit it, wait for Actions, then verify the raw URL before applying it to YouTube.</p></article></div>
+<div class="note">Artwork must be original or used with permission. Uploading a file to this repository from the browser is not enabled yet.</div>
+</section>
+<section id="analytics" class="panel">
+<div class="panelhead"><div><p class="eyebrow">MEASURE WHAT MATTERS</p><h2>Analytics & insights</h2></div><span class="pill">LIVE API NOT CONNECTED</span></div>
+<div class="cards"><article><h3>YouTube Studio</h3><p>Inspect views, engaged views, average view duration, viewed-vs-swiped-away, subscribers and returning viewers.</p><a href="https://studio.youtube.com/channel/UCIHLLsJeqjeDpHDE7AnH5EA/analytics" target="_blank" rel="noopener">Open channel analytics ↗</a></article><article><h3>Compare fairly</h3><p>Compare equal date ranges. Judge each Short against your own recent baseline, not one viral outlier.</p></article><article><h3>Weekly review</h3><p>Record top videos, traffic sources, subscriber net change and three experiments for next week.</p></article></div>
+<div class="note">The connected ChatGPT analytics workflow is separate from this website. Live dashboard integration requires YouTube Analytics API, OAuth 2.0 and a secure backend.</div>
+</section>
+<section id="workflow" class="panel">
+<div class="panelhead"><div><p class="eyebrow">MAKE THE PROCESS REPEATABLE</p><h2>Upload & quality workflow</h2></div><span class="pill">CHECKLIST</span></div>
+<div class="checklist">
+<label><input type="checkbox"> Confirm the clip, anime, characters and language.</label>
+<label><input type="checkbox"> Check usage rights for footage, music and artwork.</label>
+<label><input type="checkbox"> Create an accurate title, description and tags.</label>
+<label><input type="checkbox"> Create thumbnail in the correct aspect ratio.</label>
+<label><input type="checkbox"> Save thumbnail to the repository and verify its public URL.</label>
+<label><input type="checkbox"> Confirm correct playlist and video details.</label>
+<label><input type="checkbox"> Review final preview in YouTube Studio.</label>
+<label><input type="checkbox"> Check performance after publishing and log learnings.</label>
+</div>
+<div class="note">This checklist is a guide, not an upload integration. Publishing, scheduling, deleting, unlisting, comment replies/moderation and channel-wide settings remain separately confirmed actions.</div>
+</section>
+<footer>ANIMEHUB CREATOR OS <span>Built for @animehub.edits_yt · Keep creating ⚡</span></footer>
+</main><script src="assets/app.js"></script>
+</body></html>
