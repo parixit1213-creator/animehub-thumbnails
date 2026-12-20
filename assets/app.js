@@ -1,1 +1,108 @@
-const $=id=>document.getElementById(id);document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab,.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.tab).classList.add('active')}));function copyText(t){navigator.clipboard?.writeText(t)}$('generate').addEventListener('click',()=>{const topic=$('topic').value.trim(),series=$('series').value.trim(),hook=$('hook').value.trim();if(!topic||!series){$('output').textContent='Please enter at least the topic and anime/series name.';return}const title=(hook?hook.toUpperCase()+' 🔥 | ':'')+topic+' | '+series+' #shorts';const desc='⚡ '+topic+'\n\nAnime: '+series+(hook?'\nHighlight: '+hook:'')+'\n\nFollow AnimeHub for more anime edits!\n\n#anime #'+series.replace(/[^a-z0-9]/gi,'')+' #animeedit #shorts #animehub';const tags=[series,'anime edit','anime shorts','animehub',topic,hook].filter(Boolean).join(', ');$('output').innerHTML='';[['TITLE',title],['DESCRIPTION',desc],['TAGS',tags]].forEach(([name,val])=>{const box=document.createElement('div');box.style.marginBottom='15px';const h=document.createElement('b');h.textContent=name;const p=document.createElement('p');p.textContent=val;p.style.whiteSpace='pre-wrap';const c=document.createElement('button');c.className='ghost';c.textContent='Copy '+name;c.onclick=()=>copyText(val);box.append(h,p,c);$('output').append(box)})});$('clear').onclick=()=>{['topic','series','hook'].forEach(x=>$(x).value='');$('output').textContent='Your title, description and tags will appear here.'};const KEY='animehub-plans-v1';function render(){let items=JSON.parse(localStorage.getItem(KEY)||'[]');$('plans').innerHTML='';items.sort((a,b)=>a.date.localeCompare(b.date)).forEach((p,i)=>{const d=document.createElement('div');d.className='plan';const t=document.createElement('div');t.style.flex='1';const b=document.createElement('b');b.textContent=p.title;const s=document.createElement('small');s.textContent=p.type+' • '+(p.date||'Date not set');t.append(b,s);const del=document.createElement('button');del.className='ghost';del.textContent='Remove';del.onclick=()=>{items.splice(i,1);localStorage.setItem(KEY,JSON.stringify(items));render()};d.append(t,del);$('plans').append(d)})} $('addPlan').onclick=()=>{const title=$('planTitle').value.trim();if(!title)return;const items=JSON.parse(localStorage.getItem(KEY)||'[]');items.push({title,date:$('planDate').value,type:$('planType').value});localStorage.setItem(KEY,JSON.stringify(items));$('planTitle').value='';render()};render();
+const $ = (id) => document.getElementById(id);
+const tabs = [...document.querySelectorAll('.tab')];
+function showTab(id) {
+  tabs.forEach((tab) => tab.classList.toggle('active', tab.dataset.tab === id));
+  document.querySelectorAll('.panel').forEach((panel) => panel.classList.toggle('active', panel.id === id));
+}
+tabs.forEach((tab) => tab.addEventListener('click', () => showTab(tab.dataset.tab)));
+document.querySelectorAll('[data-goto]').forEach((button) => button.addEventListener('click', () => showTab(button.dataset.goto)));
+function copy(text) {
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+  const field = document.createElement('textarea');
+  field.value = text; document.body.append(field); field.select();
+  document.execCommand('copy'); field.remove();
+}
+function safeText(value) { return String(value || '').trim(); }
+let latestSeo = '';
+$('generate').addEventListener('click', () => {
+  const series = safeText($('series').value);
+  const topic = safeText($('topic').value);
+  const characters = safeText($('characters').value);
+  const hook = safeText($('hook').value);
+  const part = safeText($('part').value);
+  const language = safeText($('language').value);
+  if (!series || !topic) {
+    $('output').textContent = 'Please add the anime/series and exact scene or topic first.';
+    $('copyAll').disabled = true; return;
+  }
+  const cleanSeries = series.replace(/[^a-z0-9]/gi, '');
+  const titleHook = hook || topic;
+  const title = `${titleHook} 🔥 | ${series}${part ? ` | ${part}` : ''} #shorts`;
+  const description = [
+    `⚡ ${topic}`,
+    characters ? `Featuring: ${characters}` : '',
+    `Anime: ${series}`,
+    language ? `Language: ${language}` : '',
+    '',
+    'Follow AnimeHub for more anime edits and iconic moments.',
+    '',
+    '#anime #animeedit #animeShorts #AnimeHub',
+    `#${cleanSeries}`
+  ].filter(Boolean).join('\n');
+  const tags = [...new Set([series, ...characters.split(',').map(safeText), topic, 'anime edit', 'anime shorts', 'animehub'].filter(Boolean))].join(', ');
+  latestSeo = `TITLE\n${title}\n\nDESCRIPTION\n${description}\n\nTAGS\n${tags}`;
+  $('output').textContent = latestSeo;
+  $('copyAll').disabled = false;
+});
+$('copyAll').addEventListener('click', () => copy(latestSeo));
+const PLAN_KEY = 'animehub-plans-v2';
+function getPlans() {
+  try { const value = JSON.parse(localStorage.getItem(PLAN_KEY) || '[]'); return Array.isArray(value) ? value : []; }
+  catch { return []; }
+}
+function savePlans(items) { localStorage.setItem(PLAN_KEY, JSON.stringify(items)); renderPlans(); }
+function renderPlans() {
+  const root = $('plans'); root.replaceChildren();
+  const items = getPlans().sort((a,b) => (a.date || '').localeCompare(b.date || ''));
+  if (!items.length) { const p = document.createElement('p'); p.className = 'muted'; p.textContent = 'No ideas yet. Add your first Short or community post above.'; root.append(p); return; }
+  items.forEach((item) => {
+    const row = document.createElement('div'); row.className = 'plan';
+    const details = document.createElement('div'); details.style.flex = '1';
+    const title = document.createElement('b'); title.textContent = item.title;
+    const meta = document.createElement('small'); meta.textContent = `${item.type} • ${item.date || 'Date not set'}`;
+    details.append(title, meta);
+    const remove = document.createElement('button'); remove.className = 'ghost'; remove.textContent = 'Remove';
+    remove.addEventListener('click', () => savePlans(getPlans().filter((x) => x.id !== item.id)));
+    row.append(details, remove); root.append(row);
+  });
+}
+$('addPlan').addEventListener('click', () => {
+  const title = safeText($('planTitle').value);
+  if (!title) return;
+  const items = getPlans();
+  items.push({ id: `${Date.now()}-${Math.random().toString(36).slice(2,7)}`, title, date: $('planDate').value, type: $('planType').value });
+  savePlans(items); $('planTitle').value = '';
+});
+$('exportPlans').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify(getPlans(), null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob); const a = document.createElement('a');
+  a.href = url; a.download = 'animehub-content-plan.json'; a.click(); URL.revokeObjectURL(url);
+});
+$('importPlans').addEventListener('change', async (event) => {
+  const file = event.target.files?.[0]; if (!file) return;
+  try {
+    const parsed = JSON.parse(await file.text());
+    if (!Array.isArray(parsed) || parsed.some((x) => !x || typeof x.title !== 'string')) throw new Error('Invalid plan file');
+    const current = getPlans(); const known = new Set(current.map((x) => x.id));
+    const merged = [...current, ...parsed.map((x) => ({ id: x.id || `import-${Date.now()}-${Math.random()}`, title: x.title, date: x.date || '', type: x.type || 'Short' })).filter((x) => !known.has(x.id))];
+    savePlans(merged); alert('Plan backup imported.');
+  } catch { alert('Could not import this file. Please choose a valid AnimeHub JSON backup.'); }
+  event.target.value = '';
+});
+$('clearPlans').addEventListener('click', () => {
+  if (getPlans().length && confirm('Clear all locally saved content ideas? Export a backup first if you need one.')) savePlans([]);
+});
+let latestPost = '';
+$('makePost').addEventListener('click', () => {
+  const type = $('postType').value, a = safeText($('postA').value), b = safeText($('postB').value), extra = safeText($('postExtra').value);
+  if (!a) { $('postOutput').textContent = 'Add at least a character or topic first.'; $('copyPost').disabled = true; return; }
+  const templates = {
+    faceoff: `⚔️ WHO WINS?\n\n💙 Team ${a}${b ? `\n❤️ Team ${b}` : ''}\n\nDrop your pick and explain why! ${extra}`,
+    prediction: `🔮 WHAT HAPPENS NEXT?\n\nA) ${a}\nB) ${b || 'Unexpected plot twist'}\nC) Nobody is ready for it\n\nWhat's your theory? ${extra}`,
+    rating: `⭐ RATE THIS MOMENT\n\nHow iconic was ${a}?\n\nRate it from 1–10! ${extra}`,
+    choice: `🎬 WHAT SHOULD ANIMEHUB EDIT NEXT?\n\nA) ${a}\nB) ${b || 'Suggest your favourite'}\n\nVote below! ${extra}`
+  };
+  latestPost = templates[type]; $('postOutput').textContent = latestPost; $('copyPost').disabled = false;
+});
+$('copyPost').addEventListener('click', () => copy(latestPost));
+renderPlans();
