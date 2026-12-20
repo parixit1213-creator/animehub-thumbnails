@@ -49,7 +49,7 @@ jobs:
           node <<'NODE'
           const fs = require('node:fs');
           const required = [
-            'index.html',
+            'index.html',\n            'manifest.webmanifest',\n            'sw.js',
             'assets/style.css',
             'assets/app.js',
             'config/channel.json',
