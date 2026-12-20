@@ -19,3 +19,7 @@
 .anime-card p{font-size:.82rem;line-height:1.5;margin:7px 0}.anime-card a{font-size:.82rem}
 @media(max-width:760px){.anime-search{grid-template-columns:1fr 1fr}.anime-search label:first-child{grid-column:1/-1}.anime-search button{width:100%}.anime-results{grid-template-columns:1fr}}
 @media(max-width:420px){.anime-card{grid-template-columns:86px 1fr}.anime-card img{width:86px;height:126px}}
+
+/* World Intelligence OS shell and explorer */
+.world-search{display:flex;gap:12px;align-items:end}.world-search label{flex:1}.world-domains{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin:18px 0}.domain-tile{background:#0c1022;border:1px solid var(--line);border-radius:12px;padding:13px;text-align:left;color:var(--text);min-height:82px}.domain-tile b{display:block;font-size:12px}.domain-tile small{display:block;color:var(--muted);margin-top:6px;line-height:1.4}.domain-tile:hover{border-color:var(--blue);background:#151b34}.world-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:15px}.world-result{border:1px solid var(--line);border-radius:12px;background:#0c1022;padding:15px}.world-result h3{font-size:14px;margin:0 0 7px}.world-result p{font-size:12px;color:var(--muted);line-height:1.6}.world-result a{font-size:12px;color:var(--blue)}.os-kicker{color:var(--blue)}
+@media(max-width:650px){.world-search{display:block}.world-results{grid-template-columns:1fr}}
