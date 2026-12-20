@@ -70,10 +70,13 @@ jobs:
       - name: Validate HTML entry point
         run: |
           grep -q '<!doctype html>' index.html
-          grep -q '<title>AnimeHub Creator Studio</title>' index.html
+          grep -q '<title>AnimeHub Creator OS</title>' index.html
           grep -q 'assets/style.css' index.html
           grep -q 'assets/app.js' index.html
-          echo "HTML entry point: OK"
+          grep -q 'id="community"' index.html
+          grep -q 'id="analytics"' index.html
+          grep -q 'id="workflow"' index.html
+          echo "HTML entry point and Creator OS modules: OK"
 
       - name: Validate JavaScript syntax
         run: node --check assets/app.js
