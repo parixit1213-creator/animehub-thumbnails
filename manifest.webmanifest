@@ -1,7 +1,7 @@
 {
-  "name": "World Intelligence OS — AnimeHub Edition",
-  "short_name": "World OS",
-  "description": "Global knowledge, anime discovery and creator intelligence workspace.",
+  "name": "AnimeHub — Anime Edits & Creator Studio",
+  "short_name": "AnimeHub",
+  "description": "Anime edits, character battles, Shorts and creator tools.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
