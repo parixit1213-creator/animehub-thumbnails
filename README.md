@@ -78,3 +78,12 @@ A secure backend and Google OAuth 2.0 setup are required for those integrations.
 ## Asia Knowledge Hub
 - [Asia knowledge base and scope](docs/ASIA-KNOWLEDGE-HUB.md)
 - [Asia country and area directory](data/asia/countries.json)
+
+
+## Global Knowledge Engine 🌍
+- [Global knowledge architecture](docs/GLOBAL-KNOWLEDGE-ENGINE.md)
+- [Global topic taxonomy](data/global/domains.json)
+- [Trusted source registry](data/global/sources.json)
+- [Asia directory baseline](data/asia/countries.json)
+
+The global hub starts with a curated domain taxonomy and source registry. It is not yet a complete world encyclopedia or live AI agent. GitHub Actions validates the structured registries; future domain datasets should be added with provenance, licence, dates and dedicated tests.
