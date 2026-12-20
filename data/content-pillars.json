@@ -1,0 +1,24 @@
+{
+  "brand": "AnimeHub",
+  "handle": "@animehub.edits_yt",
+  "channel_id": "UCIHLLsJeqjeDpHDE7AnH5EA",
+  "positioning": "Mixed anime edits and fandom-led Shorts",
+  "visual_direction": "Vibrant, high contrast, mobile-first",
+  "formats": [
+    {"id":"character-moment","name":"Character moment","goal":"Deliver one memorable character beat"},
+    {"id":"versus","name":"Versus comparison","goal":"Invite a fair, specific audience choice"},
+    {"id":"reveal","name":"Transformation or reveal","goal":"Build anticipation and deliver a clear payoff"},
+    {"id":"emotional","name":"Emotional or iconic scene","goal":"Create context and emotional connection"},
+    {"id":"recommendation","name":"Anime recommendation","goal":"Give concise, useful discovery context"},
+    {"id":"community-followup","name":"Community follow-up","goal":"Turn audience votes into the next edit"}
+  ],
+  "workflow": {
+    "shorts_canvas": "1080x1920",
+    "standard_thumbnail": "1280x720",
+    "human_review_required": true,
+    "auto_publish": false,
+    "auto_schedule": false,
+    "auto_delete_or_unlist": false,
+    "auto_public_comment_actions": false
+  }
+}
