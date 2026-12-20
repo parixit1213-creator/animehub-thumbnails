@@ -91,3 +91,9 @@ A secure backend and Google OAuth 2.0 setup are required for those integrations.
 - [Asia directory baseline](data/asia/countries.json)
 
 The global hub starts with a curated domain taxonomy and source registry. It is not yet a complete world encyclopedia or live AI agent. GitHub Actions validates the structured registries; future domain datasets should be added with provenance, licence, dates and dedicated tests.
+
+
+## World Intelligence OS
+- [OS architecture and modules](docs/WORLD-INTELLIGENCE-OS.md)
+- [World Explorer](#) uses on-demand Wikidata search and links to authoritative domain portals.
+- [Anime Universe Explorer](docs/ANIME-UNIVERSE-EXPLORER.md) uses on-demand AniList search.
