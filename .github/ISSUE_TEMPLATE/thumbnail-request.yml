@@ -1,0 +1,34 @@
+name: Thumbnail request
+description: Track a new AnimeHub thumbnail
+title: "[THUMBNAIL] "
+labels: ["thumbnail"]
+body:
+  - type: input
+    id: video
+    attributes:
+      label: Video title or URL
+      placeholder: Exact video / Short this artwork belongs to
+    validations:
+      required: true
+  - type: input
+    id: anime
+    attributes:
+      label: Anime and characters
+    validations:
+      required: true
+  - type: dropdown
+    id: format
+    attributes:
+      label: Format
+      options:
+        - Shorts 9:16 (1080×1920)
+        - Standard 16:9 (1280×720)
+    validations:
+      required: true
+  - type: textarea
+    id: direction
+    attributes:
+      label: Visual direction
+      description: Hook, mood, text and must-include details
+    validations:
+      required: true
