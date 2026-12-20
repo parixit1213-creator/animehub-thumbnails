@@ -123,3 +123,37 @@ $('makeScript').addEventListener('click', () => {
   $('scriptOutput').textContent = latestScript; $('copyScript').disabled = false;
 });
 $('copyScript').addEventListener('click', () => copy(latestScript));
+
+/* AnimeHub local creator copilot — deterministic playbook assistant, not a hosted LLM. */
+const agentLabels = { strategist: 'Channel Strategist', seo: 'SEO Architect', script: 'Script Director', analyst: 'Analytics Coach', community: 'Community Builder' };
+let activeAgent = 'strategist';
+function setAgent(agent) {
+  activeAgent = agentLabels[agent] ? agent : 'strategist';
+  document.querySelectorAll('.agent-btn').forEach((b) => b.classList.toggle('active', b.dataset.agent === agent));
+  $('agentName').textContent = agentLabels[agent] || agentLabels.strategist;
+}
+document.querySelectorAll('.agent-btn').forEach((b) => b.addEventListener('click', () => setAgent(b.dataset.agent)));
+function copilotReply(raw) {
+  const q = raw.toLowerCase();
+  const channel = 'AnimeHub is positioned around mixed anime edits, character moments, versus comparisons and audience-led Shorts, with a vibrant mobile-first visual identity.';
+  if (activeAgent === 'seo' || /title|seo|hashtag|tag|description/.test(q)) return 'SEO ARCHITECT\n1. Put the anime or character near the start.\n2. Make one accurate promise that matches the clip.\n3. Keep the description short and contextual.\n4. Use only a few relevant hashtags; avoid unrelated trends.\n5. Add episode, season, dub or Part labels only when verified.\n\nSend the exact anime, scene and characters in SEO Studio to build a tailored draft.';
+  if (activeAgent === 'script' || /script|hook|story|retention/.test(q)) return 'SCRIPT DIRECTOR\n• 0–1s: open on the clearest high-impact visual.\n• 1–3s: state the question or context.\n• Middle: escalate with purposeful cuts; remove repeated beats.\n• Payoff: deliver the moment viewers stayed for.\n• End: ask one natural question.\n\nKeep captions readable, verify scene details, and use only footage/audio you are authorised to use.';
+  if (activeAgent === 'analyst' || /analytics|views|retention|swiped|performance|subscriber/.test(q)) return 'ANALYTICS COACH\nShare the date range and these metrics: views, viewed-vs-swiped-away, average view duration, average percentage viewed, shares, subscribers gained/lost. I will help interpret them.\n\nDiagnosis guide: weak opening → test first frame/hook; mid-video drop → tighten setup; strong retention but inconsistent reach → test adjacent topics across several uploads. Compare equal date ranges and your own channel baseline.';
+  if (activeAgent === 'community' || /poll|community|post|audience|comment/.test(q)) return 'COMMUNITY BUILDER\nTry a poll with a clear choice and a promised follow-up edit. Examples:\n• Gojo vs Sukuna — whose entrance wins?\n• Which character gets the next edit?\n• Rate this moment from 1–10.\n\nKeep the question simple, avoid fanbase insults, and publish only after reviewing the draft.';
+  if (/plan|week|calendar|idea|growth/.test(q)) return '7-DAY CREATOR SPRINT\nDay 1: proven character moment.\nDay 2: versus poll.\nDay 3: deliver poll winner edit.\nDay 4: emotional/iconic moment.\nDay 5: test a new hook on a comparable topic.\nDay 6: rating or recommendation Short.\nDay 7: compare analytics and choose one experiment.\n\n'+channel+' Keep the cadence sustainable; consistency is not a guarantee of virality.';
+  return 'CHANNEL STRATEGIST\n'+channel+'\n\nA strong next move: choose one clear content format, make the opening understandable instantly, deliver a satisfying payoff, and track retention plus subscriber impact. I can help with a 7-day plan, SEO package, script outline, community poll, or analytics interpretation. Which video or anime are you working on?';
+}
+function addChat(role, title, body) {
+  const msg = document.createElement('div'); msg.className = 'chat-msg ' + role;
+  const head = document.createElement('b'); head.textContent = title;
+  const p = document.createElement('p'); p.textContent = body;
+  msg.append(head,p); $('chatLog').append(msg); $('chatLog').scrollTop = $('chatLog').scrollHeight;
+}
+function sendCopilot(text) {
+  const prompt = safeText(text); if (!prompt) return;
+  addChat('user','You',prompt);
+  addChat('assistant','AnimeHub Copilot',copilotReply(prompt));
+}
+$('copilotForm').addEventListener('submit', (event) => { event.preventDefault(); sendCopilot($('copilotInput').value); $('copilotInput').value=''; });
+document.querySelectorAll('[data-prompt]').forEach((b) => b.addEventListener('click', () => sendCopilot(b.dataset.prompt)));
+$('clearChat').addEventListener('click', () => { $('chatLog').replaceChildren(); addChat('assistant','AnimeHub Copilot','New session ready. What are we building today?'); });
