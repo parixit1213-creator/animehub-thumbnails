@@ -66,6 +66,7 @@ Publishing, scheduling, deleting, unlisting, privacy changes and public comment 
 
 ## API/backend handoff
 - [Google Apps Script API v2.0 notes](backend/apps-script/README.md)
+- [API inventory and route contract](docs/API-INVENTORY-AND-CONTRACT.md)
 - [API/backend work log (2026-12-22)](docs/API-BACKEND-WORKLOG-2026-12-22.md)
 
 ## Development
