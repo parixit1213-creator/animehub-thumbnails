@@ -1,4 +1,4 @@
-const CACHE = 'animehub-creator-os-v4';
+const CACHE = 'animehub-creator-os-v5';
 const CORE = [
   './',
   './index.html',
