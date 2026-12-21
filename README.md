@@ -73,6 +73,7 @@ A secure backend and Google OAuth 2.0 setup are required for those integrations.
 - [Context archive and historical channel data](docs/ANIMEHUB-CONTEXT-ARCHIVE.md)
 - [Project status and engineering roadmap](docs/PROJECT-STATUS-AND-ROADMAP.md)
 - [Creator operating checklist](docs/OPERATIONS-CHECKLIST.md)
+- [Daily operations playbook](docs/DAILY-OPERATIONS.md)
 
 
 ## Asia Knowledge Hub
