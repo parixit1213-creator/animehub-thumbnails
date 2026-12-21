@@ -224,4 +224,7 @@
     drawVideoLine(videoSeries);
   });
   refresh();
+  window.setInterval(() => {
+    if (document.visibilityState === 'visible') refresh();
+  }, 300000);
 })();
