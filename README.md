@@ -72,3 +72,6 @@ Publishing, scheduling, deleting, unlisting, privacy changes and public comment 
 
 ## Development
 The site is deployed from `main` at the repository root. GitHub Actions runs lightweight quality checks on pushes and pull requests. Keep the app dependency-free unless a dependency provides a clear benefit; do not add build output, caches, local exports or credentials to the repository.
+
+
+- [CreatorOS ₹1 crore business-building blueprint](docs/CREATOROS-1CR-BUSINESS-BLUEPRINT.md)
