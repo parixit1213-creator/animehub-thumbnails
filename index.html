@@ -4,14 +4,14 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090b18"><link rel="manifest" href="manifest.webmanifest">
 <meta name="description" content="AnimeHub — anime edits, character battles, iconic moments and creator tools.">
-<title>AnimeHub | Anime Edits & Creator Studio</title><link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/live-channel.css">
+<title>AnimeHub | Anime Edits & Creator Studio</title><link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/live-channel.css"><link rel="stylesheet" href="assets/command-center.css">
 </head>
 <body>
 <header class="top"><a class="brand" href="./"><span class="mark">AH</span><span>ANIMEHUB <small>ENTER THE WORLD OF ANIME ⚡</small></span></a><div class="topright"><span class="status">ANIME EDITS • SHORTS • COMMUNITY</span><a class="ghost" href="https://www.youtube.com/@animehub.edits_yt" target="_blank" rel="noopener">YouTube ↗</a></div></header>
 <main>
 <section class="hero"><p class="eyebrow">ENTER THE WORLD OF ANIME ⚡</p><h1>Anime moments.<br><em>Maximum impact.</em></h1><p class="sub">Your AnimeHub home for iconic anime edits, character battles, Shorts, fan matchups and creator tools.</p><div class="stats"><div><b>ANIME</b><span>EDITS & MOMENTS</span></div><div><b>SHORTS</b><span>FAST-PACED CONTENT</span></div><div><b>COMMUNITY</b><span>FAN MATCHUPS</span></div></div></section>
 <nav class="tabs" aria-label="Creator tools">
-<button class="tab active" data-tab="dashboard">Overview</button><button class="tab" data-tab="copilot">Astra Copilot</button><button class="tab" data-tab="seo">SEO Studio</button><button class="tab" data-tab="script">Script Lab</button><button class="tab" data-tab="calendar">Content Planner</button><button class="tab" data-tab="community">Community Lab</button><button class="tab" data-tab="assets">Thumbnail Library</button><button class="tab" data-tab="live">Live Channel</button><button class="tab" data-tab="analytics">Analytics</button><button class="tab" data-tab="intelligence">Intelligence</button><button class="tab" data-tab="anime">Anime Universe</button><button class="tab" data-tab="workflow">Workflow</button>
+<button class="tab active" data-tab="dashboard">Overview</button><button class="tab" data-tab="command">Command Center</button><button class="tab" data-tab="copilot">Astra Copilot</button><button class="tab" data-tab="seo">SEO Studio</button><button class="tab" data-tab="script">Script Lab</button><button class="tab" data-tab="calendar">Content Planner</button><button class="tab" data-tab="community">Community Lab</button><button class="tab" data-tab="assets">Thumbnail Library</button><button class="tab" data-tab="live">Live Channel</button><button class="tab" data-tab="analytics">Analytics</button><button class="tab" data-tab="intelligence">Intelligence</button><button class="tab" data-tab="anime">Anime Universe</button><button class="tab" data-tab="workflow">Workflow</button>
 </nav>
 <section id="dashboard" class="panel active">
 <div class="panelhead"><div><p class="eyebrow">YOUR CREATOR HOME</p><h2>AnimeHub at a glance</h2></div><span class="pill">LOCAL WORKSPACE</span></div>
@@ -23,6 +23,33 @@
 <article><span class="eyebrow">04 / IMPROVE</span><h3>Learn from the numbers</h3><p>Use YouTube Studio analytics and compare each Short against your own channel baseline.</p><a href="https://studio.youtube.com/channel/UCIHLLsJeqjeDpHDE7AnH5EA/analytics" target="_blank" rel="noopener">Open YouTube Analytics ↗</a></article>
 </div>
 <div class="note">This is a static GitHub Pages workspace. Browser tools work locally; live YouTube account data and write actions require a secure backend and Google OAuth integration.</div>
+</section>
+<section id="command" class="panel">
+<div class="panelhead"><div><p class="eyebrow">ONE PLACE FOR YOUR DAILY WORK</p><h2>AnimeHub Command Center</h2></div><span class="pill">MOBILE WORKSPACE</span></div>
+<p class="muted">Daily checklist, quick tools and ready-to-copy requests. Your checklist is saved on this device/browser.</p>
+<div class="command-grid">
+<article class="command-card command-primary"><span class="eyebrow">START HERE</span><h3>Today's channel run</h3><p>Review → package → artwork → verify → publish → measure.</p><div class="command-actions"><button class="primary" data-goto="live">Open channel monitor</button><button class="ghost" data-goto="analytics">Review analytics</button></div></article>
+<article class="command-card"><span class="eyebrow">FAST ACCESS</span><h3>Creator tools</h3><div class="command-links"><button data-goto="seo">SEO Studio ↗</button><button data-goto="script">Script Lab ↗</button><button data-goto="assets">Thumbnail Library ↗</button><button data-goto="calendar">Content Planner ↗</button><button data-goto="intelligence">Performance tracker ↗</button></div></article>
+</div>
+<div class="command-columns">
+<div class="command-card"><div class="command-head"><div><span class="eyebrow">DAILY CHECKLIST</span><h3>Keep the workflow moving</h3></div><button id="commandReset" class="ghost">Reset day</button></div>
+<div id="commandChecklist" class="command-checklist">
+<label><input type="checkbox" data-task="review"> Review latest upload performance.</label>
+<label><input type="checkbox" data-task="idea"> Choose the next video idea from audience response.</label>
+<label><input type="checkbox" data-task="seo"> Prepare accurate title, description and tags.</label>
+<label><input type="checkbox" data-task="art"> Prepare artwork in the correct format.</label>
+<label><input type="checkbox" data-task="rights"> Check rights, facts, spelling and final preview.</label>
+<label><input type="checkbox" data-task="publish"> Review and publish in YouTube Studio.</label>
+<label><input type="checkbox" data-task="log"> Record results and one learning.</label>
+</div><p id="commandProgress" class="fineprint" role="status">0 of 7 completed</p><div class="command-progress"><span id="commandProgressBar"></span></div>
+</div>
+<div class="command-card"><span class="eyebrow">REQUEST BUILDER</span><h3>Prepare a task for ChatGPT</h3>
+<label>Video link or exact title<input id="commandVideo" type="text" placeholder="Paste YouTube video link or title"></label>
+<label>What should be done?<select id="commandTask"><option value="audit">Audit this video's performance and recommend improvements</option><option value="seo">Prepare accurate SEO title, description, hashtags and tags</option><option value="thumbnail">Create a thumbnail brief in the correct format</option><option value="playlist">Find the best matching playlist for this video</option><option value="review">Review the video packaging and suggest the next action</option></select></label>
+<button id="commandCopy" class="primary">Copy task prompt</button><p id="commandStatus" class="fineprint" role="status">Copies a ready-to-send request; it does not change YouTube by itself.</p>
+</div>
+</div>
+<div class="command-card command-notice"><b>Connected workflow note</b><p>GitHub, Metricool and YouTube tools are connected through ChatGPT integrations. This static website does not hold YouTube login tokens and cannot directly execute channel changes. Publishing, scheduling, deleting or changing privacy still needs your explicit confirmation.</p><div class="command-actions"><a class="ghost" href="https://studio.youtube.com/channel/UCIHLLsJeqjeDpHDE7AnH5EA" target="_blank" rel="noopener">Open YouTube Studio ↗</a><a class="ghost" href="https://github.com/parixit1213-creator/animehub-thumbnails" target="_blank" rel="noopener">Open GitHub ↗</a></div></div>
 </section>
 <section id="copilot" class="panel">
 <div class="panelhead"><div><p class="eyebrow">YOUR CREATOR INTELLIGENCE LAYER</p><h2>Astra-style Creator Copilot</h2></div><span class="pill">LOCAL ASSISTANT</span></div>
@@ -110,5 +137,5 @@
 <div class="note">This checklist is a guide, not an upload integration. Publishing, scheduling, deleting, unlisting, comment replies/moderation and channel-wide settings remain separately confirmed actions.</div>
 </section>
 <footer>ANIMEHUB <span>Built for @animehub.edits_yt · Keep creating ⚡</span></footer>
-</main><script src="assets/app.js"></script><script src="assets/live-channel.js"></script><script src="assets/intelligence.js"></script><script src="assets/anime-universe.js"></script><script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));</script>
+</main><script src="assets/app.js"></script><script src="assets/command-center.js"></script><script src="assets/live-channel.js"></script><script src="assets/intelligence.js"></script><script src="assets/anime-universe.js"></script><script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));</script>
 </body></html>
