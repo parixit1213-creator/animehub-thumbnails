@@ -6,6 +6,8 @@ on:
       - main
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: '30 2 * * *' # Daily 08:00 Asia/Kolkata (UTC)
 
 permissions:
   contents: read
@@ -138,3 +140,18 @@ jobs:
           if (missingPanels.length) throw new Error('Navigation tabs without panels: ' + missingPanels.join(', '));
           console.log(`HTML IDs and app bindings: OK (${ids.length} IDs)`);
           NODE
+
+  apps-script-health:
+    name: Check AnimeHub API health
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check public health route
+        env:
+          API_URL: https://script.google.com/macros/s/AKfycbxRQz7MBQoFaBZnyDnlZd-PU6T5vxUfcWhytyRhGic3Ek_OHf-9WjJsSXDzIcHDwX4/exec
+        run: |
+          set -euo pipefail
+          body="$(curl --fail --silent --show-error --location --max-time 25 "$API_URL?action=health")"
+          echo "$body"
+          test -n "$body"
+          echo "$body" | grep -Eiq '"(status|ok)"[[:space:]]*:[[:space:]]*"(success|ok)"|"ok"[[:space:]]*:[[:space:]]*true'
