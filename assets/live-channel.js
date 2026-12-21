@@ -4,7 +4,7 @@
   const canvas = $('liveGraph');
   if (!canvas) return;
 
-  const API_URL = 'https://script.google.com/macros/s/AKfycbymkyCKR7BQn0QLDFv6VLbhUsrkxP57Dd0ws9w3yLs-0ppjclULoM2VnUn11IjYzeHo/exec';
+  const API_URL = 'https://script.google.com/macros/s/AKfycbxRQz7MBQoFaBZnyDnlZd-PU6T5vxUfcWhytyRhGic3Ek_OHf-9WjJsSXDzIcHDwX4/exec';
   const overview = $('overviewGraph');
   const number = value => Number.isFinite(Number(value)) ? new Intl.NumberFormat().format(Number(value)) : '—';
 
