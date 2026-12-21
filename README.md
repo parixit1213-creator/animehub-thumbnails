@@ -75,3 +75,5 @@ The site is deployed from `main` at the repository root. GitHub Actions runs lig
 
 
 - [CreatorOS ₹1 crore business-building blueprint](docs/CREATOROS-1CR-BUSINESS-BLUEPRINT.md)
+
+- [Complete project sale package and buyer due diligence](docs/ANIMEHUB-SALE-PACKAGE.md)
