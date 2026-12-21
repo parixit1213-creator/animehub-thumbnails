@@ -64,5 +64,9 @@ Publishing, scheduling, deleting, unlisting, privacy changes and public comment 
 - [Thumbnail library guide](thumbnails/README.md)
 - [Daily performance tracker template](templates/shorts-performance-tracker.csv)
 
+## API/backend handoff
+- [Google Apps Script API v2.0 notes](backend/apps-script/README.md)
+- [API/backend work log (2026-12-22)](docs/API-BACKEND-WORKLOG-2026-12-22.md)
+
 ## Development
 The site is deployed from `main` at the repository root. GitHub Actions runs lightweight quality checks on pushes and pull requests. Keep the app dependency-free unless a dependency provides a clear benefit; do not add build output, caches, local exports or credentials to the repository.
