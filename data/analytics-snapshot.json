@@ -1,0 +1,22 @@
+{
+  "channel": "@animehub.edits_yt",
+  "source": "Historical partial analytics result archived in docs/ANIMEHUB-CONTEXT-ARCHIVE.md",
+  "not_live": true,
+  "period": {
+    "start": "2026-12-16",
+    "end": "2026-12-18"
+  },
+  "complete_seven_day_report": false,
+  "totals": {
+    "views": 434,
+    "watch_minutes": 134,
+    "subscribers_gained": 6,
+    "subscribers_lost": 5,
+    "net_subscribers": 1
+  },
+  "daily": [
+    {"date": "2026-12-16", "views": 71, "watch_minutes": 11, "subscribers_gained": 5, "subscribers_lost": 5},
+    {"date": "2026-12-17", "views": 234, "watch_minutes": 92, "subscribers_gained": 1, "subscribers_lost": 0},
+    {"date": "2026-12-18", "views": 129, "watch_minutes": 31, "subscribers_gained": 0, "subscribers_lost": 0}
+  ]
+}
