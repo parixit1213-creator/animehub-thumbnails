@@ -64,6 +64,8 @@
     $('liveViews').textContent = number(data.views);
     $('liveWatch').textContent = Number.isFinite(Number(data.watchTime)) ? Number(data.watchTime).toFixed(1) + ' hrs' : '—';
     $('liveSubs').textContent = number(data.subscribers);
+    const subsLabel = $('liveSubsLabel');
+    if (subsLabel) subsLabel.textContent = historicalMode ? 'NET SUBSCRIBERS (16–18 DEC)' : 'NET SUBSCRIBERS (28D)';
     $('liveUploads').textContent = data.recentUploads == null ? '—' : number(data.recentUploads);
     draw(canvas, latestSeries);
     draw(overview, latestSeries);
