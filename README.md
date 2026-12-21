@@ -1,90 +1,68 @@
 # AnimeHub Creator Studio ⚡
 
-A complete creator workspace foundation for **@animehub.edits_yt**. This project extends the existing repository; it does not create a second repo.
+A lightweight, mobile-friendly creator workspace for **AnimeHub (@animehub.edits_yt)**.
 
-## Open the studio
-- **Live Creator Studio:** https://parixit1213-creator.github.io/animehub-thumbnails/
+## Open the project
+- **Creator Studio:** https://parixit1213-creator.github.io/animehub-thumbnails/
+- **YouTube channel:** https://www.youtube.com/@animehub.edits_yt
+- **YouTube Studio:** https://studio.youtube.com/channel/UCIHLLsJeqjeDpHDE7AnH5EA
 - **Repository:** https://github.com/parixit1213-creator/animehub-thumbnails
-- **Actions:** https://github.com/parixit1213-creator/animehub-thumbnails/actions
-
-GitHub Pages is deployed from `main` / repository root. The quality-check workflow validates project files, channel configuration, HTML references and JavaScript syntax.
+- **Quality checks:** https://github.com/parixit1213-creator/animehub-thumbnails/actions
 
 ## Channel identity
 - Channel: AnimeHub
 - Handle: `@animehub.edits_yt`
 - Channel ID: `UCIHLLsJeqjeDpHDE7AnH5EA`
-- Tagline: `ENTER THE WORLD OF ANIME ⚡`
-- Direction: mixed anime edits; vibrant visual theme.
-- Content pillars: anime edits, character battles, iconic moments and audience comparisons.
+- Tagline: **ENTER THE WORLD OF ANIME ⚡**
+- Focus: anime edits, character moments, battles, comparisons and Shorts.
 
-## Current Creator Studio modules
-- **Overview:** creator home with quick links and workflow guidance.
-- **SEO Studio:** draft Shorts titles, descriptions, hashtags and tags in the browser.
-- **Content Planner:** add/remove ideas, export/import JSON backups; data stays in that browser's localStorage (not synced to GitHub).
-- **Thumbnail Library:** repository-hosted image assets and naming/format guidance.
-- **Community Lab:** generate face-off, prediction, rating and next-edit post drafts.
-- **Analytics:** YouTube Studio shortcut and performance review guidance; no live data in this static page.
-- **Quality Check:** GitHub Actions validation on pushes, pull requests and manual runs.
-- **Workflow checklist:** pre-publish quality and rights checks.
-- **Issue templates:** structured thumbnail and SEO requests.
+## What's included
+- **Overview and Command Center:** quick links and a locally saved daily checklist.
+- **SEO Studio:** draft titles, descriptions, hashtags and tags in the browser.
+- **Script Lab and Copilot:** local script outlines and rule-based creator guidance.
+- **Content Planner:** save ideas in browser localStorage and import/export JSON backups.
+- **Community Lab:** draft polls, matchups and audience prompts.
+- **Thumbnail Library:** organise artwork stored in the repository.
+- **Anime Universe:** on-demand anime discovery using the AniList API.
+- **Analytics and Live Channel:** guidance and a placeholder monitor; no live YouTube analytics are embedded.
+- **Workflow and documentation:** publishing checks, channel playbooks and operating guides.
+- **GitHub Actions:** checks required files, HTML references, JavaScript syntax, manifest and app bindings.
+
+## Local data and backups
+The Content Planner and Command Center save data in the current browser's localStorage. This data is not synced to GitHub or another device. Export Planner backups before clearing browser data or changing devices. Do not commit personal exports or temporary files.
 
 ## Thumbnail workflow
-1. Create the artwork for the exact uploaded video.
-2. Commit the final image to `thumbnails/` using a descriptive filename.
-3. Wait for Actions checks and Pages deployment.
-4. Verify the raw GitHub image URL opens.
-5. Only after verification, apply it to the matching YouTube video through the authorised integration.
+1. Create artwork for the exact video.
+2. Store the final image in `thumbnails/` with a descriptive filename.
+3. Verify the image URL and format.
+4. Apply it only to the matching video through an authorised YouTube integration.
+5. Confirm the result in YouTube Studio.
 
-Formats: Shorts 1080×1920 (9:16); standard video 1280×720 (16:9).
+Recommended formats: Shorts artwork 1080×1920 (9:16); standard video thumbnails 1280×720 (16:9). A custom YouTube thumbnail requires an eligible, verified channel and a supported image.
 
-## Operating boundaries
-Routine SEO metadata updates, thumbnail creation/storage/application, clear playlist additions, content planning and analytics review are within the requested workflow. Publishing, scheduling, deleting, unlisting, public comment replies/moderation and broad channel-setting changes require a separate confirmation.
+## Security and integration status
+This is a **static GitHub Pages app**. Browser tools run locally; they do not provide YouTube OAuth, secure token storage, live Analytics, direct YouTube publishing, or a private cloud database.
 
-Anime footage, music and artwork may be copyrighted. Editing, crediting or adding commentary does not automatically grant permission. Use content you own or are authorised to use.
+A secure backend and Google OAuth 2.0 are required for real account integrations. Never put passwords, API keys, OAuth tokens, cookies or private account data in frontend code, this public repository, issues or logs. Use server-side secret storage.
 
-## Important technical status
-This is currently a **static GitHub Pages app**. The SEO builder and planner run in the browser. The planner uses localStorage and is not a cloud-synced database. The site does not yet provide:
-- direct browser-to-GitHub thumbnail uploads;
-- YouTube OAuth sign-in or secure token storage;
-- live YouTube Analytics inside the page;
-- automatic YouTube metadata/thumbnail API operations;
-- video publishing or scheduling.
+Publishing, scheduling, deleting, unlisting, privacy changes and public comment actions require explicit review and confirmation. Use only footage, music and artwork you own or are authorised to use; editing or crediting copyrighted material does not automatically grant permission.
 
-A secure backend and Google OAuth 2.0 setup are required for those integrations. Enable YouTube Data API v3 and YouTube Analytics API in Google Cloud. Store credentials only in a secure backend or GitHub Actions secrets—never in frontend code, this public repo, chat messages or logs.
-
-## Documentation
-- [Channel playbook](docs/CHANNEL-PLAYBOOK.md)
-- [Workflows](docs/WORKFLOWS.md)
-- [Security](docs/SECURITY.md)
-- [Integration roadmap](docs/INTEGRATION-ROADMAP.md)
-- [SEO templates](seo/templates.md)
-- [Analytics notes](analytics/README.md)
-- [Thumbnail library](thumbnails/README.md)
-
-- [AnimeHub master playbook](docs/ANIMEHUB-MASTER-PLAYBOOK.md)
+## Project documentation
+- [Master creator playbook](docs/ANIMEHUB-MASTER-PLAYBOOK.md)
+- [Daily operations](docs/DAILY-OPERATIONS.md)
+- [Operations checklist](docs/OPERATIONS-CHECKLIST.md)
 - [Shorts growth and testing system](docs/SHORTS-GROWTH-SYSTEM.md)
 - [SEO and metadata library](docs/SEO-METADATA-LIBRARY.md)
 - [Analytics decision engine](docs/ANALYTICS-DECISION-ENGINE.md)
 - [Rights, privacy and safety](docs/RIGHTS-PRIVACY-AND-SAFETY.md)
 - [Secure integration architecture](docs/INTEGRATION-ARCHITECTURE.md)
-- [Structured content pillars](data/content-pillars.json)
-- [Shorts performance tracker template](templates/shorts-performance-tracker.csv)
-
-- [Context archive and historical channel data](docs/ANIMEHUB-CONTEXT-ARCHIVE.md)
-- [Project status and engineering roadmap](docs/PROJECT-STATUS-AND-ROADMAP.md)
-- [Creator operating checklist](docs/OPERATIONS-CHECKLIST.md)
-- [Daily operations playbook](docs/DAILY-OPERATIONS.md)
-
-
-## Asia Knowledge Hub
-- [Asia knowledge base and scope](docs/ASIA-KNOWLEDGE-HUB.md)
-- [Asia country and area directory](data/asia/countries.json)
-
-
-## Anime Universe Explorer 🎌
+- [Integration roadmap](docs/INTEGRATION-ROADMAP.md)
+- [Project status and roadmap](docs/PROJECT-STATUS-AND-ROADMAP.md)
 - [Anime Universe Explorer guide](docs/ANIME-UNIVERSE-EXPLORER.md)
-- Live title search, popularity and score sorting, format filters, synopsis and catalogue links via AniList on-demand API. No bulk mirroring.
+- [SEO templates](seo/templates.md)
+- [Analytics notes](analytics/README.md)
+- [Thumbnail library guide](thumbnails/README.md)
+- [Daily performance tracker template](templates/shorts-performance-tracker.csv)
 
-## AnimeHub focus 🎌
-## Creator Studio
-- [Anime Universe Explorer](docs/ANIME-UNIVERSE-EXPLORER.md) uses on-demand AniList search.
+## Development
+The site is deployed from `main` at the repository root. GitHub Actions runs lightweight quality checks on pushes and pull requests. Keep the app dependency-free unless a dependency provides a clear benefit; do not add build output, caches, local exports or credentials to the repository.
