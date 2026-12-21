@@ -1,5 +1,5 @@
-const CACHE = 'animehub-creator-os-v2';
-const CORE = ['./', './index.html', './assets/style.css', './assets/app.js', './assets/live-channel.css', './assets/live-channel.js', './manifest.webmanifest'];
+const CACHE = 'animehub-creator-os-v3';
+const CORE = ['./', './index.html', './assets/style.css', './assets/app.js', './assets/live-channel.css', './assets/command-center.css', './assets/command-center.js', './assets/live-channel.js', './manifest.webmanifest'];
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(CORE)));
   self.skipWaiting();
