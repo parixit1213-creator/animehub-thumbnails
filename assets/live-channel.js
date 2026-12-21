@@ -116,6 +116,7 @@
       render(data, false);
     } catch (error) {
       render(historical, true);
+      setStatus('Live API unavailable: ' + (error && error.message ? error.message : 'request failed') + ' • showing cached snapshot', 'SNAPSHOT FALLBACK');
     } finally {
       button.disabled = false; button.textContent = 'Refresh data';
     }
