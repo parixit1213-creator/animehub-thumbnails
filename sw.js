@@ -10,7 +10,8 @@ const CORE = [
   './assets/live-channel.js',
   './assets/intelligence.js',
   './assets/anime-universe.js',
-  './manifest.webmanifest'
+  './manifest.webmanifest',
+  './data/analytics-snapshot.json'
 ];
 
 self.addEventListener('install', (event) => {
