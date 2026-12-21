@@ -26,6 +26,7 @@
   };
 
   let latestSeries = [];
+  let videoSeries = [];
 
   function draw(target, series) {
     if (!target) return;
@@ -120,6 +121,40 @@
   }
 
 
+
+  function drawVideoLine(series) {
+    const target = $('videoViewsLineGraph');
+    if (!target) return;
+    const width = target.clientWidth || 600, height = 250, dpr = window.devicePixelRatio || 1;
+    target.width = width * dpr; target.height = height * dpr;
+    const c = target.getContext('2d');
+    c.setTransform(dpr,0,0,dpr,0,0); c.clearRect(0,0,width,height);
+    if (!Array.isArray(series) || !series.length) return;
+    const left=38,right=width-16,top=18,bottom=height-48;
+    const max=Math.max(1,...series.map(v=>Number(v.views)||0));
+    c.font='10px system-ui'; c.fillStyle='#aab0ca'; c.strokeStyle='#252b49'; c.lineWidth=1;
+    for(let i=0;i<=4;i++){
+      const y=top+(bottom-top)*i/4;
+      c.beginPath();c.moveTo(left,y);c.lineTo(right,y);c.stroke();
+      c.fillText(String(Math.round(max*(4-i)/4)),3,y+3);
+    }
+    const pts=series.map((v,i)=>({
+      x:left+(series.length===1?0:i*(right-left)/(series.length-1)),
+      y:bottom-(Math.max(0,Number(v.views)||0)/max)*(bottom-top)
+    }));
+    c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y));
+    c.strokeStyle='#9b8cff';c.lineWidth=2.5;c.stroke();
+    pts.forEach((p,i)=>{
+      c.beginPath();c.arc(p.x,p.y,3,0,Math.PI*2);c.fillStyle='#9b8cff';c.fill();
+      if(i===0||i===pts.length-1||i%5===0){
+        c.save();c.translate(p.x,bottom+12);c.rotate(-Math.PI/5);
+        c.fillStyle='#aab0ca';c.font='9px system-ui';
+        c.fillText(series[i].title.length>13?series[i].title.slice(0,12)+'…':series[i].title,0,0);
+        c.restore();
+      }
+    });
+  }
+
   // Load the separately sourced channel/video snapshot. These figures are not merged
   // into the daily history graph because their reporting periods and metrics differ.
   async function loadChannelSnapshot() {
@@ -127,6 +162,8 @@
       const response = await fetch('./data/channel-performance-snapshot.json', { cache: 'no-store' });
       if (!response.ok) throw new Error('Snapshot unavailable');
       const snapshot = await response.json();
+      videoSeries = [...(snapshot.videos || [])].sort((a,b)=>b.views-a.views);
+      drawVideoLine(videoSeries);
       const fmt = value => new Intl.NumberFormat().format(Number(value) || 0);
       const put = (id, value) => { const el = $(id); if (el) el.textContent = value; };
       put('snapshotTotalViews', fmt(snapshot.public_snapshot.total_views));
@@ -173,6 +210,7 @@
   window.addEventListener('resize', () => {
     draw(canvas, latestSeries);
     draw(overview, latestSeries);
+    drawVideoLine(videoSeries);
   });
   refresh();
 })();
