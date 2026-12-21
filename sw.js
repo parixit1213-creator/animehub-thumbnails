@@ -1,4 +1,4 @@
-const CACHE = 'animehub-creator-os-v6';
+const CACHE = 'animehub-creator-os-v7';
 const CORE = [
   './',
   './index.html',
@@ -11,7 +11,8 @@ const CORE = [
   './assets/intelligence.js',
   './assets/anime-universe.js',
   './manifest.webmanifest',
-  './data/analytics-snapshot.json'
+  './data/analytics-snapshot.json',
+  './data/channel-performance-snapshot.json'
 ];
 
 self.addEventListener('install', (event) => {
