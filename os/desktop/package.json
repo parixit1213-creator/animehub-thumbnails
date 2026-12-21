@@ -1,0 +1,9 @@
+{
+  "name": "animehub-os-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AnimeHub OS desktop shell",
+  "main": "main.cjs",
+  "scripts": { "start": "electron ." },
+  "devDependencies": { "electron": "^33.2.1" }
+}
