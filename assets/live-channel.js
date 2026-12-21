@@ -12,16 +12,17 @@
   // This is deliberately labelled historical and is never presented as live data.
   const historical = {
     status: 'success',
-    views: 434,
-    watchTime: 134 / 60,
+    views: 488,
+    watchTime: 144 / 60,
     subscribers: 1,
     recentUploads: null,
-    updatedAt: '2026-12-18T23:59:00+05:30',
-    period: { start: '2026-12-16', end: '2026-12-18' },
+    updatedAt: '2026-12-19T00:00:00+05:30',
+    period: { start: '2026-12-16', end: '2026-12-19' },
     series: [
       { label: 'Dec 16', views: 71 },
       { label: 'Dec 17', views: 234 },
-      { label: 'Dec 18', views: 129 }
+      { label: 'Dec 18', views: 129 },
+      { label: 'Dec 19', views: 54 }
     ]
   };
 
@@ -74,7 +75,7 @@
     const empty = $('liveEmpty');
     empty.hidden = false;
     empty.textContent = historicalMode
-      ? 'Historical snapshot only — 16–18 Dec 2026. 434 views, 134 watch minutes and +1 net subscriber across these three returned dates. This is not live or a complete 7-day report.'
+      ? 'Cached YouTube Analytics snapshot — 16–19 Dec 2026: 488 views, 144 watch minutes, +6 gained and −5 lost subscribers (+1 net). Cache age was about 90 seconds when refreshed. This is not second-by-second live data.'
       : 'Showing the latest available YouTube Analytics report. Daily reporting can be delayed by YouTube.';
     const overviewEmpty = $('overviewGraphEmpty');
     if (overviewEmpty) overviewEmpty.hidden = latestSeries.length > 0;
