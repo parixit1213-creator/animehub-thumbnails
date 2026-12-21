@@ -7,3 +7,5 @@
 .video-snapshot-grid th{color:#aeb5d3;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
 .video-snapshot-grid td:first-child a{color:#e5e7ff;text-decoration:none}
 .video-snapshot-grid td:first-child a:hover{text-decoration:underline}
+
+.video-multi-legend{display:flex;flex-wrap:wrap;gap:16px;margin:12px 0 2px;color:var(--muted);font-size:11px}.video-multi-legend span{display:inline-flex;align-items:center;gap:6px}.video-multi-legend i{display:inline-block;width:9px;height:9px;border-radius:50%}.video-multi-legend .views{background:#9b8cff}.video-multi-legend .likes{background:#46d6a5}.video-multi-legend .comments{background:#ffad66}#videoViewsLineGraph{display:block;width:100%;height:270px;margin-top:8px}
