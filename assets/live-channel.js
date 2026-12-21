@@ -119,6 +119,56 @@
     }
   }
 
+
+  // Load the separately sourced channel/video snapshot. These figures are not merged
+  // into the daily history graph because their reporting periods and metrics differ.
+  async function loadChannelSnapshot() {
+    try {
+      const response = await fetch('./data/channel-performance-snapshot.json', { cache: 'no-store' });
+      if (!response.ok) throw new Error('Snapshot unavailable');
+      const snapshot = await response.json();
+      const fmt = value => new Intl.NumberFormat().format(Number(value) || 0);
+      const put = (id, value) => { const el = $(id); if (el) el.textContent = value; };
+      put('snapshotTotalViews', fmt(snapshot.public_snapshot.total_views));
+      put('snapshotSubscribers', fmt(snapshot.public_snapshot.subscribers));
+      put('snapshotVideos', fmt(snapshot.public_snapshot.public_videos));
+      put('snapshotCountry', snapshot.public_snapshot.country || '—');
+      put('analyticsShortsViews', fmt(snapshot.analytics_30d.shorts_views));
+      put('analyticsEngagedViews', fmt(snapshot.analytics_30d.engaged_views));
+      put('analyticsWatch', snapshot.analytics_30d.watch_minutes + ' min');
+      put('analyticsSubs', fmt(snapshot.analytics_30d.subscribers_gained));
+      put('analyticsExtra', 'Average view duration: ' + snapshot.analytics_30d.average_view_duration_seconds + ' sec • Average viewed: ' + snapshot.analytics_30d.average_viewed_percent + '% • Period: ' + snapshot.analytics_30d.start + ' to ' + snapshot.analytics_30d.end + '.');
+      const table = $('videoSnapshotTable');
+      if (table && Array.isArray(snapshot.videos)) {
+        table.replaceChildren();
+        const wrap = document.createElement('div');
+        wrap.className = 'video-snapshot-scroll';
+        const tbl = document.createElement('table');
+        tbl.className = 'video-snapshot-grid';
+        const head = document.createElement('thead');
+        const hr = document.createElement('tr');
+        ['Video','Views','Likes','Comments'].forEach(label => { const th=document.createElement('th'); th.textContent=label; hr.appendChild(th); });
+        head.appendChild(hr); tbl.appendChild(head);
+        const body = document.createElement('tbody');
+        [...snapshot.videos].sort((a,b)=>b.views-a.views).forEach(video => {
+          const tr=document.createElement('tr');
+          const name=document.createElement('td');
+          const link=document.createElement('a');
+          link.href=video.url; link.target='_blank'; link.rel='noopener'; link.textContent=video.title;
+          name.appendChild(link); tr.appendChild(name);
+          [video.views,video.likes,video.comments].forEach(value=>{const td=document.createElement('td');td.textContent=fmt(value);tr.appendChild(td);});
+          body.appendChild(tr);
+        });
+        tbl.appendChild(body); wrap.appendChild(tbl); table.replaceChildren(wrap);
+        put('videoSnapshotCount', snapshot.videos.length + ' VIDEOS');
+      }
+    } catch (error) {
+      const table=$('videoSnapshotTable');
+      if(table) table.textContent='Saved video snapshot could not be loaded. Refresh the page or check the data file.';
+    }
+  }
+  loadChannelSnapshot();
+
   $('liveRefresh').addEventListener('click', refresh);
   window.addEventListener('resize', () => {
     draw(canvas, latestSeries);
