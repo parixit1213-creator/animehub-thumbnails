@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FF Guild Glory Manager</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><div class="brand"><span class="bolt">⚡</span><div><b>FF GLORY MANAGER</b><small>GUILD COMMAND CENTER</small></div></div><span class="pill">● LOCAL APP</span></header>
+<main>
+<section class="hero"><div><p class="eyebrow">FREE FIRE • GUILD MANAGEMENT</p><h1>Push together.<br><em>Climb together.</em></h1><p class="muted">Manage up to 55 players, verify glory submissions and track your guild leaderboard.</p></div><div class="hero-mark">FF<br><small>55 SLOTS</small></div></section>
+<section class="stats">
+ <article><small>MEMBERS</small><strong id="memberCount">0/55</strong><span>Guild roster</span></article>
+ <article><small>APPROVED GLORY</small><strong id="totalGlory">0</strong><span>All-time total</span></article>
+ <article><small>WAITING REVIEW</small><strong id="pendingCount">0</strong><span>Submissions</span></article>
+ <article><small>TODAY'S GLORY</small><strong id="todayGlory">0</strong><span>Approved today</span></article>
+</section>
+<nav class="tabs"><button class="tab active" data-tab="dashboard">Dashboard</button><button class="tab" data-tab="members">Members</button><button class="tab" data-tab="submit">Submit glory</button><button class="tab" data-tab="review">Verify</button></nav>
+<section id="dashboard" class="panel active">
+ <div class="section-head"><div><p class="eyebrow">PERFORMANCE</p><h2>Guild leaderboard</h2></div><button class="secondary" id="exportBtn">Export CSV</button></div>
+ <div class="progress-card"><div class="between"><b>Daily guild target</b><span id="targetLabel">0 / 10,000</span></div><div class="track"><div id="targetBar"></div></div><small class="muted">Target progress uses approved submissions only.</small></div>
+ <div id="leaderboard" class="table-wrap"></div>
+</section>
+<section id="members" class="panel">
+ <div class="section-head"><div><p class="eyebrow">ROSTER</p><h2>Guild members</h2></div><span class="muted">Maximum 55</span></div>
+ <form id="memberForm" class="form-grid"><label>In-game name<input id="playerName" required maxlength="24" placeholder="e.g. ShadowFF"></label><label>Free Fire UID<input id="playerUid" required inputmode="numeric" pattern="[0-9]{5,20}" placeholder="UID (5–20 digits)"></label><label>Role<select id="playerRole"><option>Member</option><option>Officer</option><option>Co-leader</option></select></label><button class="primary">Add member</button></form>
+ <div id="memberList" class="stack"></div>
+</section>
+<section id="submit" class="panel">
+ <p class="eyebrow">PLAYER SELF-SERVICE</p><h2>Submit glory</h2><p class="muted">Choose your registered profile and enter the glory earned. An admin must approve it before it counts.</p>
+ <form id="submissionForm" class="form-grid"><label>Member<select id="submitMember" required></select></label><label>Glory earned<input id="gloryAmount" type="number" min="1" max="1000000" required placeholder="Enter amount"></label><label class="full">Proof image (optional)<input id="proofImage" type="file" accept="image/*"></label><label class="full">Note (optional)<input id="submissionNote" maxlength="120" placeholder="Short note"></label><button class="primary">Send for verification</button></form>
+ <p class="hint">This version stores data in this browser only. For real multi-member access, a secure database and individual logins are required.</p>
+</section>
+<section id="review" class="panel">
+ <p class="eyebrow">ADMIN CONTROL</p><h2>Verify submissions</h2><p class="muted">Approve only genuine in-game glory records. Rejected entries do not affect rankings.</p><div id="reviewList" class="stack"></div>
+</section>
+<footer>FF Glory Manager • Unofficial community tool • Not affiliated with Garena or Free Fire.</footer>
+</main>
+<div id="toast" role="status"></div><script src="app.js"></script>
+</body></html>
