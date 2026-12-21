@@ -6,6 +6,7 @@
 
   const API_URL = 'https://script.google.com/macros/s/AKfycbymkyCKR7BQn0QLDFv6VLbhUsrkxP57Dd0ws9w3yLs-0ppjclULoM2VnUn11IjYzeHo/exec';
   const overview = $('overviewGraph');
+  let latestSeries = [];
   const number = value => Number.isFinite(Number(value)) ? new Intl.NumberFormat().format(Number(value)) : '—';
 
   function draw(target, series) {
@@ -63,6 +64,8 @@
       if (!data || data.status !== 'success' || !Array.isArray(data.series)) {
         throw new Error(data && data.message ? data.message : 'Unexpected API response');
       }
+      latestSeries = data.series;
+      window.__animeHubSeries = latestSeries;
       $('liveViews').textContent = number(data.views);
       $('liveWatch').textContent = Number.isFinite(Number(data.watchTime)) ? Number(data.watchTime).toFixed(1) + ' hrs' : '—';
       $('liveSubs').textContent = number(data.subscribers);
@@ -75,9 +78,10 @@
       const overviewEmpty = $('overviewGraphEmpty');
       if (overviewEmpty) overviewEmpty.hidden = data.series.length > 0;
     } catch (error) {
-      setStatus('Connection failed: ' + error.message, 'API ERROR');
+      const detail = error && error.message ? error.message : String(error);
+      setStatus('Connection failed: ' + detail, 'API ERROR');
       $('liveEmpty').hidden = false;
-      $('liveEmpty').textContent = 'Could not load real YouTube Analytics data. Check Apps Script deployment, YouTube Analytics API service and permissions. ' + error.message;
+      $('liveEmpty').textContent = 'Could not load YouTube Analytics. Open the Apps Script web-app URL in the same Google account, complete its requested authorization, then redeploy as a new version. Also confirm the deployment allows access. Details: ' + detail;
       draw(canvas, []); draw(overview, []);
     } finally {
       button.disabled = false; button.textContent = 'Refresh data';
@@ -85,6 +89,6 @@
   }
 
   $('liveRefresh').addEventListener('click', refresh);
-  window.addEventListener('resize', () => { draw(canvas, window.__animeHubSeries || []); draw(overview, window.__animeHubSeries || []); });
+  window.addEventListener('resize', () => { draw(canvas, latestSeries); draw(overview, latestSeries); });
   refresh();
 })();
