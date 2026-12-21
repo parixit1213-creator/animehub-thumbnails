@@ -1,0 +1,282 @@
+{
+  "channel": {
+    "name": "AnimeHub",
+    "handle": "@animehub.edits_yt",
+    "channel_id": "UCIHLLsJeqjeDpHDE7AnH5EA",
+    "country": "India"
+  },
+  "source": "User-provided data summary; values are snapshots, not independently refreshed by this static site.",
+  "reported_at": "2026-12-21T20:22:00Z",
+  "public_snapshot": {
+    "subscribers": 1,
+    "total_views": 485,
+    "public_videos": 31,
+    "country": "India"
+  },
+  "analytics_30d": {
+    "start": "2026-11-17",
+    "end": "2026-12-16",
+    "reported_on": "2026-12-19",
+    "shorts_views": 71,
+    "engaged_views": 26,
+    "watch_minutes": 11,
+    "average_view_duration_seconds": 24,
+    "average_viewed_percent": 34.1,
+    "subscribers_gained": 0
+  },
+  "videos": [
+    {
+      "title": "Black Clover Part 1",
+      "video_id": "jHx5PmzXDYU",
+      "views": 39,
+      "likes": 2,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/jHx5PmzXDYU"
+    },
+    {
+      "title": "Jason Horror Part 3",
+      "video_id": "ACA95DbPu3c",
+      "views": 35,
+      "likes": 2,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/ACA95DbPu3c"
+    },
+    {
+      "title": "Gojo Strongest Sorcerer",
+      "video_id": "Thgju8HEtjY",
+      "views": 34,
+      "likes": 1,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/Thgju8HEtjY"
+    },
+    {
+      "title": "Toji Sorcerer Killer",
+      "video_id": "I30bL60Z46Y",
+      "views": 33,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/I30bL60Z46Y"
+    },
+    {
+      "title": "Sukuna King of Curses",
+      "video_id": "zbihX1uJV94",
+      "views": 28,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/zbihX1uJV94"
+    },
+    {
+      "title": "Jason Horror Part 2",
+      "video_id": "Rz53iqtOEac",
+      "views": 27,
+      "likes": 2,
+      "comments": 1,
+      "url": "https://youtube.com/shorts/Rz53iqtOEac"
+    },
+    {
+      "title": "Jason Horror Part 1",
+      "video_id": "JxcMbC8NBOs",
+      "views": 26,
+      "likes": 2,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/JxcMbC8NBOs"
+    },
+    {
+      "title": "Toji JJK Edit",
+      "video_id": "NE3QJ3bywl0",
+      "views": 25,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/NE3QJ3bywl0"
+    },
+    {
+      "title": "Jason Horror Part 4",
+      "video_id": "2F7Z2lLLqTQ",
+      "views": 22,
+      "likes": 1,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/2F7Z2lLLqTQ"
+    },
+    {
+      "title": "Jason Horror Part 5",
+      "video_id": "H1c2Tt5jumc",
+      "views": 18,
+      "likes": 0,
+      "comments": 1,
+      "url": "https://youtube.com/shorts/H1c2Tt5jumc"
+    },
+    {
+      "title": "Gojo Shirt",
+      "video_id": "1xkV-VACrec",
+      "views": 17,
+      "likes": 1,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/1xkV-VACrec"
+    },
+    {
+      "title": "Jason Horror Part 6",
+      "video_id": "d2X6a256XYg",
+      "views": 14,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/d2X6a256XYg"
+    },
+    {
+      "title": "Gojo Honoured One",
+      "video_id": "FvX7YCp5Vz4",
+      "views": 13,
+      "likes": 3,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/FvX7YCp5Vz4"
+    },
+    {
+      "title": "Toji JJK Edit",
+      "video_id": "t99LMDGmHPM",
+      "views": 13,
+      "likes": 3,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/t99LMDGmHPM"
+    },
+    {
+      "title": "Demon Slayer Demons",
+      "video_id": "PCtZPBxTQu4",
+      "views": 13,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/PCtZPBxTQu4"
+    },
+    {
+      "title": "Black Clover Part 2",
+      "video_id": "mIPYw0FIMs4",
+      "views": 14,
+      "likes": 1,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/mIPYw0FIMs4"
+    },
+    {
+      "title": "Black Clover Part 3",
+      "video_id": "lq8P1vkE8II",
+      "views": 11,
+      "likes": 1,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/lq8P1vkE8II"
+    },
+    {
+      "title": "Black Clover Part 4",
+      "video_id": "SnMOJ7yMSMs",
+      "views": 11,
+      "likes": 1,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/SnMOJ7yMSMs"
+    },
+    {
+      "title": "Tanjiro Edit",
+      "video_id": "2Jk3oAspcpA",
+      "views": 11,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/2Jk3oAspcpA"
+    },
+    {
+      "title": "Gojo vs Sukuna",
+      "video_id": "GqZyxuAkP64",
+      "views": 10,
+      "likes": 3,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/GqZyxuAkP64"
+    },
+    {
+      "title": "Best JJK Character",
+      "video_id": "HAIrc_TgiIY",
+      "views": 9,
+      "likes": 3,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/HAIrc_TgiIY"
+    },
+    {
+      "title": "Black Clover Part 5",
+      "video_id": "m6tz5K1iHWg",
+      "views": 8,
+      "likes": 2,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/m6tz5K1iHWg"
+    },
+    {
+      "title": "Obito vs Itachi",
+      "video_id": "CLtfw3nDA7Q",
+      "views": 8,
+      "likes": 3,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/CLtfw3nDA7Q"
+    },
+    {
+      "title": "Sukuna Edit",
+      "video_id": "rtvTHgGrmc8",
+      "views": 8,
+      "likes": 3,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/rtvTHgGrmc8"
+    },
+    {
+      "title": "Gojo vs Itachi",
+      "video_id": "PdRlD7JIWYI",
+      "views": 8,
+      "likes": 3,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/PdRlD7JIWYI"
+    },
+    {
+      "title": "Solo Leveling Edit",
+      "video_id": "OYlvJvZCEW8",
+      "views": 8,
+      "likes": 3,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/OYlvJvZCEW8"
+    },
+    {
+      "title": "Black Clover Part 6",
+      "video_id": "JGWz2zw4IP4",
+      "views": 7,
+      "likes": 1,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/JGWz2zw4IP4"
+    },
+    {
+      "title": "Tanjiro Sun Breathing",
+      "video_id": "YMNQmFIsxDs",
+      "views": 7,
+      "likes": 3,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/YMNQmFIsxDs"
+    },
+    {
+      "title": "Gojo vs Hanami",
+      "video_id": "iDmVnGp2MGY",
+      "views": 7,
+      "likes": 3,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/iDmVnGp2MGY"
+    },
+    {
+      "title": "Black Clover Part 7",
+      "video_id": "ob_iHPYf_f0",
+      "views": 7,
+      "likes": 0,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/ob_iHPYf_f0"
+    },
+    {
+      "title": "Yung vs Qazi",
+      "video_id": "nYwmlzH9Hxw",
+      "views": 7,
+      "likes": 2,
+      "comments": 0,
+      "url": "https://youtube.com/shorts/nYwmlzH9Hxw"
+    }
+  ],
+  "caveats": [
+    "30-day Shorts analytics totals and public channel lifetime totals are different metrics and must not be added together.",
+    "No daily history was supplied for 17 Nov–16 Dec, so these values cannot produce a daily time-series graph.",
+    "Per-video figures are a supplied snapshot with no per-video timestamp; refresh through YouTube API to update."
+  ]
+}
