@@ -31,28 +31,45 @@
 
   function draw(target, series) {
     if (!target) return;
-    const width = target.clientWidth || 600, height = 230, dpr = window.devicePixelRatio || 1;
+    const width = target.clientWidth || 600, height = 260, dpr = window.devicePixelRatio || 1;
     target.width = width * dpr; target.height = height * dpr;
     const c = target.getContext('2d');
     c.setTransform(dpr, 0, 0, dpr, 0, 0);
     c.clearRect(0, 0, width, height);
-    c.strokeStyle = '#252b49'; c.lineWidth = 1;
-    for (let i = 1; i <= 4; i++) {
-      const y = i * height / 5; c.beginPath(); c.moveTo(8, y); c.lineTo(width - 8, y); c.stroke();
+    const left=52,right=width-18,top=18,bottom=height-42;
+    const values=(Array.isArray(series)?series:[]).map(p=>Math.max(0,Number(p.views)||0));
+    const max=Math.max(1,...values), tick=max/4;
+    c.font='11px system-ui'; c.textAlign='right'; c.textBaseline='middle';
+    for(let i=0;i<=4;i++){
+      const y=bottom-(bottom-top)*i/4;
+      c.strokeStyle='#29304c';c.lineWidth=1;c.beginPath();c.moveTo(left,y);c.lineTo(right,y);c.stroke();
+      c.fillStyle='#aab0ca';c.fillText(number(Math.round(tick*i)),left-10,y);
     }
-    if (!Array.isArray(series) || !series.length) return;
-    const values = series.map(p => Math.max(0, Number(p.views) || 0));
-    const max = Math.max(1, ...values), left = 18, right = width - 18, top = 14, bottom = height - 28;
-    const points = values.map((v, i) => ({
-      x: left + (values.length === 1 ? (right-left)/2 : i * (right-left)/(values.length-1)),
-      y: bottom - (v/max) * (bottom-top)
+    if(!values.length) return;
+    const pts=values.map((v,i)=>({
+      x:left+(values.length===1?(right-left)/2:i*(right-left)/(values.length-1)),
+      y:bottom-(v/max)*(bottom-top)
     }));
-    c.beginPath(); points.forEach((p,i) => i ? c.lineTo(p.x,p.y) : c.moveTo(p.x,p.y));
-    c.strokeStyle = '#9b8cff'; c.lineWidth = 2.5; c.stroke();
-    c.fillStyle = '#9b8cff'; points.forEach(p => { c.beginPath(); c.arc(p.x,p.y,3.5,0,Math.PI*2); c.fill(); });
-    c.fillStyle = '#aab0ca'; c.font = '11px system-ui';
-    c.fillText(series[0].label || '', left, height-8);
-    if (series.length > 1) c.fillText(series[series.length-1].label || '', Math.max(left,right-70), height-8);
+    const gradient=c.createLinearGradient(0,top,0,bottom);
+    gradient.addColorStop(0,'rgba(155,140,255,.28)');gradient.addColorStop(1,'rgba(155,140,255,0)');
+    c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y));
+    c.lineTo(pts[pts.length-1].x,bottom);c.lineTo(pts[0].x,bottom);c.closePath();c.fillStyle=gradient;c.fill();
+    c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p.x,p.y):c.moveTo(p.x,p.y));
+    c.strokeStyle='#9b8cff';c.lineWidth=3;c.lineJoin='round';c.lineCap='round';c.stroke();
+    pts.forEach((p,i)=>{
+      c.beginPath();c.arc(p.x,p.y,4,0,Math.PI*2);c.fillStyle='#0c1022';c.fill();
+      c.strokeStyle='#b6aaff';c.lineWidth=2;c.stroke();
+      if(values.length<=8||i===0||i===pts.length-1||i%Math.ceil(values.length/6)===0){
+        c.fillStyle='#c8c2ff';c.font='10px system-ui';c.textAlign='center';c.fillText(number(values[i]),p.x,p.y-13);
+      }
+    });
+    c.fillStyle='#aab0ca';c.font='10px system-ui';c.textAlign='center';
+    const labelAt=(i)=>{const label=String(series[i].label||'');c.fillText(label.length>11?label.slice(0,11):label,pts[i].x,bottom+22);};
+    labelAt(0);if(series.length>1)labelAt(series.length-1);
+    const total=values.reduce((a,b)=>a+b,0);
+    const totalEl=$('chartTotal'),rangeEl=$('chartDateRange');
+    if(totalEl)totalEl.textContent=number(total)+' views in shown period';
+    if(rangeEl)rangeEl.textContent=series.length?((series[0].label||'')+' – '+(series[series.length-1].label||'')):'No dated data';
   }
 
   function setStatus(updated, state) {
