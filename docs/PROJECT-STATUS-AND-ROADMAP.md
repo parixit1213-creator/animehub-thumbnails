@@ -8,6 +8,13 @@ Last updated: 2026-12-21
 - Actions: https://github.com/parixit1213-creator/animehub-thumbnails/actions
 - Default branch: main; GitHub Pages source: main / root.
 
+## API/backend handoff (2026-12-22)
+- Google Apps Script AnimeHub Live API v2.0 prototype is documented in `backend/apps-script/README.md`.
+- `home`, `health`, and `info` routes were reported working by the user.
+- The proposed YouTube Analytics `summary` route remains unverified.
+- The Apps Script source has not yet been exported into Git; the separate Node.js backend in `/server` is documentation/architecture and must not be confused with the Apps Script deployment.
+- See [API/backend work log](API-BACKEND-WORKLOG-2026-12-22.md).
+
 ## Current implemented capabilities
 - Overview dashboard and navigation between modules.
 - SEO Studio: browser-side title, description, hashtag and tag draft generation.
