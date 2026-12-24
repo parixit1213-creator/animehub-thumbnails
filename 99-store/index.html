@@ -48,4 +48,4 @@ function previewPaymentProof(event){
 }
 function previewDone(){document.getElementById('status').textContent='Preview complete. No payment or real order was submitted.'}
 function setStep(n){for(let i=1;i<=3;i++)document.getElementById('s'+i).classList.toggle('active',i===n)}
-</script><script>(()=>{let remaining=300;const el=document.getElementById("scanCountdown");if(!el)return;const render=()=>{const m=String(Math.floor(remaining/60)).padStart(2,"0");const s=String(remaining%60).padStart(2,"0");el.textContent=m+":"+s;if(remaining===0){el.textContent="00:00";return;}remaining--;};render();const timer=setInterval(()=>{render();if(remaining<0)clearInterval(timer);},1000);})();</script></body></html>
+</script><script>(()=>{let remaining=300;const el=document.getElementById("scanCountdown");if(!el)return;const render=()=>{const m=String(Math.floor(remaining/60)).padStart(2,"0");const s=String(remaining%60).padStart(2,"0");el.textContent=m+":"+s;};render();const timer=setInterval(()=>{if(remaining>0)remaining--;render();if(remaining===0)clearInterval(timer);},1000);})();</script></body></html>
