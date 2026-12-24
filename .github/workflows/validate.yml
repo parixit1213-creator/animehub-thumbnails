@@ -141,6 +141,39 @@ jobs:
           console.log(`HTML IDs and app bindings: OK (${ids.length} IDs)`);
           NODE
 
+
+      - name: Validate 99 STORE pages and checkout flow
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const { execFileSync } = require('node:child_process');
+          const files = ['99-store.html', '99-store/index.html'];
+          const pages = files.map(file => fs.readFileSync(file, 'utf8'));
+          if (pages[0] !== pages[1]) throw new Error('99 STORE page copies are out of sync');
+          const html = pages[0];
+          const ids = [...html.matchAll(/\\bid="([^"]+)"/g)].map(match => match[1]);
+          const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
+          if (duplicates.length) throw new Error('Duplicate 99 STORE IDs: ' + [...new Set(duplicates)].join(', '));
+          const requiredIds = ['services','details','checkout','processingOverlay','service','qty','link','notes','total','finalService','finalQty','finalTotal','scanCountdown','paymentProof','proofPreview','proofStatus','qrFallback'];
+          const missing = requiredIds.filter(id => !ids.includes(id));
+          if (missing.length) throw new Error('Missing 99 STORE IDs: ' + missing.join(', '));
+          const scripts = [...html.matchAll(/<script>([\\s\\S]*?)<\\/script>/g)].map(match => match[1]);
+          if (!scripts.length) throw new Error('99 STORE script block not found');
+          scripts.forEach((script, index) => {
+            const temp = '/tmp/99-store-script-' + index + '.js';
+            fs.writeFileSync(temp, script);
+            execFileSync('node', ['--check', temp], { stdio: 'inherit' });
+          });
+          for (const fn of ['choose','updateTotal','reviewOrder','showPage','previewPaymentProof','previewDone','startScanCountdown']) {
+            if (!new RegExp('function\\\\s+' + fn + '\\\\s*\\\\(').test(scripts.join('\\n'))) throw new Error('Missing function: ' + fn);
+          }
+          if ((html.match(/onclick="choose\\(/g) || []).length !== 6) throw new Error('Expected exactly six service selection buttons');
+          if (!html.includes('setTimeout(()=>{window.location.href=location.pathname+\'?page=details\';},1200)')) throw new Error('Service processing delay missing');
+          if (!html.includes('not a payment QR') && !html.includes('not a payment QR')) throw new Error('QR disclaimer missing');
+          if (html.includes('Payment Successful')) throw new Error('False payment-success message detected');
+          console.log('99 STORE HTML, duplicate IDs, page copies, checkout bindings and JavaScript syntax: OK');
+          NODE
+
   apps-script-health:
     name: Check AnimeHub API health
     runs-on: ubuntu-latest
