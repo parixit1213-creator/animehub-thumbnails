@@ -11,7 +11,7 @@
 .processing-overlay.active{display:flex}
 .processing-card{width:min(330px,100%);padding:28px 22px;text-align:center;border:1px solid #465477;border-radius:20px;background:linear-gradient(145deg,#18243c,#101726);box-shadow:0 20px 70px #0008}
 .processing-spinner{width:42px;height:42px;margin:0 auto 16px;border:3px solid #52617e;border-top-color:#22d3ee;border-right-color:#8b5cf6;border-radius:50%;animation:storeSpin .75s linear infinite}
-.processing-title{font-size:18px;font-weight:850}.processing-sub{margin-top:6px;color:#aab6ca;font-size:13px}
+.processing-title{font-size:18px;font-weight:850}.processing-sub{margin-top:6px;color:#aab6ca;font-size:13px}.processing-progress{height:4px;overflow:hidden;margin:20px 4px 0;border-radius:10px;background:#293852}.processing-progress span{display:block;width:42%;height:100%;border-radius:10px;background:linear-gradient(90deg,#8b5cf6,#22d3ee);animation:storeProgress 1.1s ease-in-out infinite alternate}@keyframes storeProgress{from{transform:translateX(-10%)}to{transform:translateX(155%)}}
 @keyframes storeSpin{to{transform:rotate(360deg)}}
 
 /* 99 STORE professional polish + resilient mobile layout */
@@ -86,7 +86,7 @@ label{font-weight:650}.summary{gap:16px;align-items:center}.summary b{text-align
 </main>
 <div class="payment-failed-overlay" id="paymentFailedPopup" role="alertdialog" aria-modal="true" aria-labelledby="paymentFailedTitle" aria-describedby="paymentFailedMessage"><div class="payment-failed-card"><div class="payment-failed-icon">!</div><p class="eyebrow" style="color:#f87171">PAYMENT STATUS</p><h2 id="paymentFailedTitle">Payment Failed</h2><p id="paymentFailedMessage" class="muted">Payment was not processed, and no order was placed.</p><button class="btn" type="button" onclick="showOrderFailedPage()">View Order Status</button></div></div>
 <div class="processing-overlay" id="processingOverlay" role="status" aria-live="polite" aria-label="Processing">
-  <div class="processing-card"><div class="processing-spinner"></div><div class="processing-title">Processing your request</div><div class="processing-sub">Preparing your service page…</div></div>
+  <div class="processing-card"><div class="processing-spinner"></div><div class="processing-title">Processing your request</div><div class="processing-sub">Preparing your next page…</div><div class="processing-progress" aria-hidden="true"><span></span></div></div>
 </div>
 <script>
 const STORE_KEY='store99Order';
@@ -115,10 +115,28 @@ function saveOrder(){
  try{window.localStorage.setItem(STORE_KEY,serialized);return true;}
  catch(e){try{window.sessionStorage.setItem(STORE_KEY,serialized);return true;}catch(sessionError){console.warn('Browser storage is unavailable; navigation may not retain the selected order.',sessionError);return false;}}
 }
+let storeNavigationBusy=false;
+function navigateWithProcessing(page,message,delay=700){
+ if(storeNavigationBusy)return;
+ storeNavigationBusy=true;
+ const overlay=document.getElementById('processingOverlay');
+ const title=overlay&&overlay.querySelector('.processing-title');
+ const sub=overlay&&overlay.querySelector('.processing-sub');
+ if(title)title.textContent=message||'Processing your request';
+ if(sub)sub.textContent='Preparing your next page…';
+ if(overlay)overlay.classList.add('active');
+ document.body.setAttribute('aria-busy','true');
+ window.setTimeout(()=>{
+  if(overlay)overlay.classList.remove('active');
+  document.body.removeAttribute('aria-busy');
+  storeNavigationBusy=false;
+  renderStorePage(page,true);
+ },delay);
+}
 function showPage(n){
  const page=n===1?'services':n===2?'details':n===3?'review':'complete';
  saveOrder();
- renderStorePage(page,true);
+ navigateWithProcessing(page,page==='details'?'Loading project details…':page==='review'?'Preparing order review…':page==='services'?'Returning to services…':'Opening checkout…');
 }
 function renderStorePage(page,updateUrl){
  const allowed=['services','details','review','complete','failed'];
@@ -176,7 +194,7 @@ function renderStorePage(page,updateUrl){
 function showOrderFailedPage(){
  const popup=document.getElementById('paymentFailedPopup');
  if(popup)popup.classList.remove('active');
- renderStorePage('failed',true);
+ navigateWithProcessing('failed','Opening order status…',700);
 }
 function showProcessing(){
  const overlay=document.getElementById('processingOverlay');
@@ -185,12 +203,8 @@ function showProcessing(){
 function choose(name,price){
  if(!name||!Number.isFinite(Number(price)))return;
  order.service=name;order.price=Number(price);order.qty=1;order.link='';order.notes='';order.screenshotData='';order.screenshotName='';
- saveOrder();showProcessing();
- setTimeout(()=>{
-  const overlay=document.getElementById('processingOverlay');
-  if(overlay){overlay.classList.remove('active');document.body.removeAttribute('aria-busy');}
-  renderStorePage('details',true);
- },450);
+ saveOrder();
+ navigateWithProcessing('details','Loading project details…',700);
 }
 function updateTotal(){
  const qty=document.getElementById('qty');
@@ -251,7 +265,7 @@ function reviewOrder(){
  // Accept any public social-media or website URL; platform is not restricted by selected service.
  link.setCustomValidity('');
  if(!link.checkValidity()){link.reportValidity();link.focus();return;}
- updateTotal();saveOrder();renderStorePage('review',true);
+ updateTotal();saveOrder();navigateWithProcessing('review','Preparing your order review…',850);
 }
 function initStorePage(){
  readOrder();
@@ -306,7 +320,7 @@ function renderScreenshotAttachment(){
  });
  box.append(img,meta,remove);
 }
-function openPaymentProcessing(){saveOrder();renderStorePage('complete',true);}
+function openPaymentProcessing(){saveOrder();navigateWithProcessing('complete','Connecting to checkout…',700);}
 function previewDone(){
  const status=document.getElementById('status');
  status.textContent='Payment unavailable: no live payment gateway is connected. No payment was verified and no order was created.';
@@ -315,7 +329,7 @@ function previewDone(){
 function goHome(){
  try{window.localStorage.removeItem(STORE_KEY);}catch(e){}
  try{window.sessionStorage.removeItem(STORE_KEY);}catch(e){}
- renderStorePage('services',true);
+ navigateWithProcessing('services','Returning to 99 STORE…',650);
 }
 function setStep(n){for(let i=1;i<=3;i++)document.getElementById('s'+i).classList.toggle('active',i===n)}
 initStorePage();</script></body></html>
