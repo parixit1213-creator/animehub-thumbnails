@@ -170,10 +170,14 @@ function renderStorePage(page,updateUrl){
   previewLinkInfo();
  }
  if(page==='review'){
+  const selectedQty=[100,200,300,400,500].includes(Number(order.qty))?Number(order.qty):100;
+  const selectedBudget=selectedQty/10;
+  order.qty=selectedQty;
+  order.metric=order.metric||defaultMetric(order.service);
   document.getElementById('finalService').textContent=order.service;
-  document.getElementById('finalQty').textContent=order.metric||defaultMetric(order.service);
-  document.getElementById('finalMetric').textContent='';
-  document.getElementById('finalTotal').textContent='₹'+(order.price*order.qty);
+  document.getElementById('finalQty').textContent=String(selectedQty)+' points';
+  document.getElementById('finalMetric').textContent=order.metric;
+  document.getElementById('finalTotal').textContent='₹'+selectedBudget;
   renderScreenshotAttachment();
   startReviewCountdown();
  }
