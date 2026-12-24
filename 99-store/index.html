@@ -50,7 +50,7 @@ label{font-weight:650}.summary{gap:16px;align-items:center}.summary b{text-align
 .session-timer{display:flex;flex-direction:column;align-items:center;gap:5px;margin:14px 0;padding:16px;border:1px solid rgba(103,232,249,.28);border-radius:14px;background:linear-gradient(135deg,rgba(34,211,238,.09),rgba(139,92,246,.10));text-align:center}.session-timer-label{font-size:11px;font-weight:850;letter-spacing:2px;color:#aab6ca}.session-timer strong{font-size:34px;line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:2px;color:#67e8f9}.session-timer span:last-child{font-size:12px;color:#aab6ca}
 .screenshot-attach{margin:12px 0 18px;padding:16px;border:1px dashed rgba(103,232,249,.42);border-radius:14px;background:rgba(10,17,32,.72)}.screenshot-attach input{margin-top:9px;padding:10px}.screenshot-preview{display:block;width:100%;max-height:260px;object-fit:contain;margin-top:12px;border:1px solid var(--line);border-radius:12px;background:#080d18}.screenshot-meta{font-size:12px;color:var(--muted);margin-top:8px;overflow-wrap:anywhere}.screenshot-remove{margin-top:10px;background:#35202b;border:1px solid #744253;color:#ffd5df;border-radius:9px;padding:8px 12px;font-weight:750}
 \n.focus-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0 2px}.focus-option{min-height:48px;padding:10px 8px;border:1px solid #35445e;border-radius:11px;background:#0a1120;color:#dce7f8;font:700 13px system-ui;cursor:pointer}.focus-option.selected{border-color:#2dd4bf;background:linear-gradient(135deg,rgba(37,99,235,.32),rgba(13,148,136,.24));color:#fff;box-shadow:0 0 0 2px rgba(45,212,191,.12)}.focus-option:focus-visible{outline:2px solid #67e8f9;outline-offset:2px}@media(max-width:460px){.focus-options{gap:6px}.focus-option{font-size:12px;padding:9px 4px}}\n</style></head><body><main class="wrap">
-<header class="nav"><div class="logo">NEXORA <span>CREATOR</span></div><div class="pill">CREATOR GROWTH STUDIO</div></header>
+<header class="nav"><div class="logo">NEXORA <span>CREATOR</span></div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end"><button type="button" class="page-back" style="margin:0;padding:7px 11px;font-size:12px" onclick="openAboutPage()">About</button><div class="pill">CREATOR GROWTH STUDIO</div></div></header>
 <section class="hero" id="storeHero"><div class="eyebrow">YOUR CREATOR GROWTH STUDIO</div><h1>Create Better.<br><span class="grad">Grow Smarter.</span></h1><p class="muted">Practical content-planning resources for creators building an authentic audience.</p><button class="btn" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Explore services ↓</button></section>
 <div class="steps" id="storeSteps"><div class="step active" id="s1"><b>01 · Choose</b>Choose a creator growth service</div><div class="step" id="s2"><b>02 · Details</b>Enter your details</div><div class="step" id="s3"><b>03 · Review</b>Review your request</div></div>
 <section id="services" class="page-view active"><div class="between section-title"><h2>Choose a creator growth service</h2><span class="muted">Simple, transparent pricing</span></div><div class="grid">
@@ -82,7 +82,7 @@ label{font-weight:650}.summary{gap:16px;align-items:center}.summary b{text-align
    <button class="page-back" type="button" onclick="goHome()">Back to Home</button>
   </div>
  </section>
-<section class="panel" id="about-nexora" style="margin-top:28px;padding:14px 16px;font-size:11px;line-height:1.5;color:#aab6ca">
+<section class="panel page-view" id="aboutPage" style="margin-top:22px;padding:16px;font-size:11px;line-height:1.5;color:#aab6ca"><button class="page-back" type="button" onclick="closeAboutPage()">← Back to website</button>
  <p class="eyebrow" style="font-size:9px;letter-spacing:1.4px;margin:0 0 5px">PROJECT INFORMATION</p>
  <h2 style="font-size:15px;line-height:1.3;margin:0 0 8px;color:#f7f8ff">About NEXORA CREATOR</h2>
  <p><strong>Important notice:</strong> NEXORA CREATOR is a trial website created only for learning, study, interface demonstration, and testing basic website workflows. It is not a real social-media marketing agency, service marketplace, payment platform, or order-fulfilment business. Its pages and labels are sample interface elements intended to demonstrate how a creator-focused website might be organized.</p>
@@ -103,6 +103,27 @@ label{font-weight:650}.summary{gap:16px;align-items:center}.summary b{text-align
 </section>
 <footer class="footer">© 2026 NEXORA CREATOR</footer>
 </main>
+<div id="termsGate" role="dialog" aria-modal="true" aria-labelledby="termsGateTitle" style="position:fixed;inset:0;z-index:10050;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(2,6,16,.96)">
+ <div style="width:min(100%,560px);max-height:88vh;overflow:auto;padding:22px;border:1px solid rgba(45,212,191,.4);border-radius:18px;background:#101a2c;box-shadow:0 24px 80px #000b">
+  <p class="eyebrow" style="margin-top:0">PLEASE READ BEFORE CONTINUING</p>
+  <h2 id="termsGateTitle" style="margin:6px 0 10px">Terms &amp; Conditions</h2>
+  <p class="muted" style="font-size:12px">Your permission is required to enter this educational demo. Please read the important conditions below.</p>
+  <div style="font-size:12px;line-height:1.65;color:#d4deef">
+   <p><strong>1. Trial website:</strong> NEXORA CREATOR is a study and demonstration project only. It is not a real marketing agency, marketplace, payment service, or order-fulfilment business.</p>
+   <p><strong>2. No real services:</strong> No subscribers, followers, likes, views, comments, watch time, or other engagement are sold or delivered. Growth options and estimates are interface examples only. No results are promised.</p>
+   <p><strong>3. No payments or orders:</strong> There is no live payment gateway or order-processing backend. Do not scan payment images, transfer money, or treat any screen, timer, or status as proof of payment or an order.</p>
+   <p><strong>4. Protect your information:</strong> Do not enter passwords, OTPs, payment PINs, bank details, identity documents, access tokens, or confidential personal information. Only use public sample links you are authorized to share.</p>
+   <p><strong>5. Responsible use:</strong> Do not use this demo for fraud, impersonation, spam, deceptive advertising, fake engagement, platform manipulation, or any unlawful activity. Respect the rules and intellectual property of third-party platforms.</p>
+   <p><strong>6. Privacy and limitations:</strong> This is not a secure account portal. Some demo data may be stored locally in your browser. Do not rely on this site for secure storage, commercial transactions, or customer data handling.</p>
+   <p><strong>7. Acceptance:</strong> By selecting “I Agree &amp; Continue”, you confirm that you have read and understood these conditions and will use the website only for lawful educational/testing purposes. If you do not agree, choose “Decline &amp; Exit” and do not use the demo.</p>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px">
+   <button class="btn" type="button" style="flex:1;min-width:160px" onclick="acceptTerms()">I Agree &amp; Continue</button>
+   <button class="page-back" type="button" style="flex:1;min-width:130px;margin:0" onclick="declineTerms()">Decline &amp; Exit</button>
+  </div>
+  <p id="termsGateStatus" class="muted" style="font-size:11px;margin:12px 0 0" aria-live="polite"></p>
+ </div>
+</div>
 <div class="payment-failed-overlay" id="paymentFailedPopup" role="alertdialog" aria-modal="true" aria-labelledby="paymentFailedTitle" aria-describedby="paymentFailedMessage"><div class="payment-failed-card"><div class="payment-failed-icon">!</div><p class="eyebrow" style="color:#f87171">PAYMENT STATUS</p><h2 id="paymentFailedTitle">Payment Failed</h2><p id="paymentFailedMessage" class="muted">Payment was not processed, and no order was placed.</p><button class="btn" type="button" onclick="showOrderFailedPage()">View Order Status</button></div></div>
 <div class="unavailable-overlay" id="unavailablePopup" role="alertdialog" aria-modal="true" aria-labelledby="unavailableTitle" aria-describedby="unavailableMessage"><div class="unavailable-card"><div class="unavailable-icon">!</div><p class="eyebrow" style="color:#fbbf24">SERVICE STATUS</p><h2 id="unavailableTitle">Currently Unavailable</h2><p id="unavailableMessage" class="muted">This service is temporarily unavailable. Only the currently listed creator-growth plans are available right now.</p><button class="btn" type="button" onclick="closeUnavailablePopup()">Got it</button></div></div>
 <div class="processing-overlay" id="processingOverlay" role="status" aria-live="polite" aria-label="Processing">
@@ -159,11 +180,11 @@ function showPage(n){
  navigateWithProcessing(page,page==='details'?'Loading your details…':page==='review'?'Preparing order review…':page==='services'?'Returning to services…':'Opening checkout…',4000);
 }
 function renderStorePage(page,updateUrl){
- const allowed=['services','details','review','complete','failed'];
+ const allowed=['services','details','review','complete','failed','about'];
  if(!allowed.includes(page))page='services';
  if(page!=='services'&&!order.service){page='services';}
- const activeId=page==='details'?'details':page==='review'?'checkout':page==='complete'?'completion':page==='failed'?'orderFailedPage':'services';
- ['services','details','checkout','completion','orderFailedPage'].forEach(id=>{
+ const activeId=page==='about'?'aboutPage':page==='details'?'details':page==='review'?'checkout':page==='complete'?'completion':page==='failed'?'orderFailedPage':'services';
+ ['services','details','checkout','completion','orderFailedPage','aboutPage'].forEach(id=>{
   const el=document.getElementById(id);
   if(el)el.classList.toggle('active',id===activeId);
  });
@@ -383,4 +404,18 @@ function goHome(){
  navigateWithProcessing('services','Returning to NEXORA CREATOR…',650);
 }
 function setStep(n){for(let i=1;i<=3;i++)document.getElementById('s'+i).classList.toggle('active',i===n)}
-initStorePage();</script></body></html>
+function openAboutPage(){renderStorePage('about',true);}
+function closeAboutPage(){renderStorePage('services',true);}
+function acceptTerms(){
+ try{window.localStorage.setItem('nexoraTermsAcceptedV1','yes');}catch(e){}
+ const gate=document.getElementById('termsGate');if(gate)gate.remove();
+}
+function declineTerms(){
+ const status=document.getElementById('termsGateStatus');
+ if(status)status.textContent='You declined the terms. Please close this tab; the website remains unavailable until you agree.';
+}
+function showTermsGate(){
+ let accepted=false;try{accepted=window.localStorage.getItem('nexoraTermsAcceptedV1')==='yes';}catch(e){}
+ const gate=document.getElementById('termsGate');if(gate&&accepted)gate.remove();
+}
+initStorePage();showTermsGate();</script></body></html>
