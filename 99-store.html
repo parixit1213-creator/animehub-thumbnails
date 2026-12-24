@@ -164,7 +164,8 @@ function renderStorePage(page,updateUrl){
   document.getElementById('qtyType').value=order.metric||defaultMetric(order.service);
   document.getElementById('link').value=order.link||'';
   document.getElementById('notes').value=order.notes||'';
-  document.getElementById('campaignUnits').value=String(order.qty);\n  document.getElementById('qty').value=String(order.qty);
+  document.getElementById('campaignUnits').value=String(order.qty);
+  document.getElementById('qty').value=String(order.qty);
   document.getElementById('total').textContent='₹'+(order.qty/10);
   previewLinkInfo();
  }
