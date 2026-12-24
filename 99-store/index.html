@@ -47,12 +47,6 @@ label{font-weight:650}.summary{gap:16px;align-items:center}.summary b{text-align
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 .quantity-summary{padding:14px 16px;margin:12px 0;border:1px solid rgba(120,170,255,.35);border-radius:14px;background:rgba(65,105,180,.10)}.quantity-summary b{font-size:1.2rem;letter-spacing:.04em}.quantity-summary #finalQty{font-variant-numeric:tabular-nums}
 
-.dashboard-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-.dashboard-grid .card{min-height:155px}
-.dashboard-grid .card p{margin:4px 0 0}
-.workflow-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
-@media(max-width:760px){.dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.workflow-steps{grid-template-columns:1fr}}
-@media(max-width:520px){.dashboard-grid{grid-template-columns:1fr}}
 </style></head><body><main class="wrap">
 <header class="nav"><div class="logo">99 <span>STORE</span></div><div class="pill">LOW-PRICE CREATOR SERVICES</div></header>
 <section class="hero" id="storeHero"><div class="eyebrow">INDIA'S BUDGET CREATOR STORE</div><h1>Grow More.<br><span class="grad">Pay Less.</span></h1><p class="muted">Affordable creator support: content strategy, profile reviews, and practical growth plans for YouTube and Instagram.</p><button class="btn" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Explore services ↓</button></section>
@@ -71,60 +65,6 @@ label{font-weight:650}.summary{gap:16px;align-items:center}.summary b{text-align
  <div id="completionLoading" aria-live="polite"><div class="processing-ring" aria-hidden="true"></div><p class="eyebrow">PLEASE WAIT</p><h2>Processing…</h2><p class="muted">Completing your preview. Please do not close this page.</p></div>
  <div id="completionSuccess" hidden><div class="complete-mark" aria-hidden="true" style="color:#f87171;border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.12)">!</div><p class="eyebrow" style="color:#f87171">PAYMENT STATUS</p><h2>Payment Failed</h2><p class="muted">Payment not verified. This store does not have a live payment gateway connected, so your payment cannot be confirmed and no order has been placed.</p><div class="notice" style="text-align:left;margin:20px 0">Thanks For Visiting</div><button class="btn" type="button" onclick="goHome()">Back to Home</button></div>
  </section>
-<section class="panel" id="customerSupport" style="text-align:center;margin-top:28px">
- <p class="eyebrow">WE'RE HERE TO HELP</p>
- <h2>Customer Support 💬</h2>
- <p class="muted">Need help with a service or have a question? Connect with us on Telegram.</p>
- <a class="btn" href="https://t.me/+y8ydCJoBTO82MmVl" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none">Contact on Telegram ↗</a>
-</section>
-
-<section class="panel" id="accountDashboard">
- <p class="eyebrow">CUSTOMER AREA · UI PREVIEW</p><h2>Store Dashboard</h2>
- <p class="muted">Dashboard sections are shown as a product preview. Sign-in, saved orders, wallet balances and live tracking need a secure backend before they can work.</p>
- <div class="grid dashboard-grid">
-  <article class="card"><div class="ico">📈</div><h3>Overview</h3><p class="muted">Account summary and activity snapshot.</p></article>
-  <article class="card"><div class="ico">🛒</div><h3>Create New Order</h3><p class="muted">Choose a YouTube or Instagram service above.</p><a class="btn" href="#services" style="text-align:center;text-decoration:none">Create order</a></article>
-  <article class="card"><div class="ico">📦</div><h3>My Orders</h3><p class="muted">Order history will appear after backend order storage is connected.</p></article>
-  <article class="card"><div class="ico">🔎</div><h3>Order Tracking</h3><p class="muted">Pending, Processing, Completed or Failed status — not live yet.</p></article>
-  <article class="card"><div class="ico">💳</div><h3>Wallet / Payments</h3><p class="muted">Wallet and payment gateway are not connected.</p></article>
-  <article class="card"><div class="ico">🧾</div><h3>Transaction History</h3><p class="muted">Verified transactions will be listed when payment integration is added.</p></article>
-  <article class="card"><div class="ico">🎁</div><h3>Referral & Affiliate</h3><p class="muted">Referral links, rewards and affiliate tracking are planned.</p></article>
-  <article class="card"><div class="ico">🤖</div><h3>AI Marketing Tools</h3><p class="muted">Marketing tools section — integrations not connected yet.</p></article>
-  <article class="card"><div class="ico">🎫</div><h3>Support Tickets</h3><p class="muted">Ticket creation and replies require a support backend.</p><a class="btn" href="https://t.me/+y8ydCJoBTO82MmVl" target="_blank" rel="noopener noreferrer" style="text-align:center;text-decoration:none">Contact support</a></article>
-  <article class="card"><div class="ico">⚙️</div><h3>Profile & Settings</h3><p class="muted">Profile, password and preferences require secure accounts.</p></article>
- </div>
-</section>
-<section class="panel" id="adminDashboard">
- <p class="eyebrow">ADMIN AREA · PLANNED MODULES</p><h2>Admin Dashboard</h2>
- <p class="notice">Admin controls are display-only placeholders. No admin login, customer data, payment verification, refunds, or service controls are active. A protected server-side admin system is required.</p>
- <div class="grid dashboard-grid">
-  <article class="card"><div class="ico">📊</div><h3>Overview & Analytics</h3><p class="muted">Orders, revenue and service metrics.</p></article>
-  <article class="card"><div class="ico">👥</div><h3>User Management</h3><p class="muted">Secure customer account administration.</p></article>
-  <article class="card"><div class="ico">🧩</div><h3>Service Management</h3><p class="muted">Manage service catalog, pricing and availability.</p></article>
-  <article class="card"><div class="ico">📋</div><h3>Order Management</h3><p class="muted">Review and update validated orders.</p></article>
-  <article class="card"><div class="ico">✅</div><h3>Payment Verification</h3><p class="muted">Verify gateway-signed payment events on the server.</p></article>
-  <article class="card"><div class="ico">↩️</div><h3>Refund Management</h3><p class="muted">Handle eligible refunds through the payment provider.</p></article>
-  <article class="card"><div class="ico">🔗</div><h3>Referral Management</h3><p class="muted">Referral codes, attribution and rewards.</p></article>
-  <article class="card"><div class="ico">💬</div><h3>Customer Support</h3><p class="muted">Support tickets and customer conversations.</p></article>
-  <article class="card"><div class="ico">🧠</div><h3>AI Tools Management</h3><p class="muted">Configure AI tools and usage limits.</p></article>
-  <article class="card"><div class="ico">🔌</div><h3>API Integrations</h3><p class="muted">Connect approved service APIs securely.</p></article>
-  <article class="card"><div class="ico">🌐</div><h3>Website Settings</h3><p class="muted">Store configuration and public content.</p></article>
-  <article class="card"><div class="ico">🗂️</div><h3>Reports & Logs</h3><p class="muted">Auditable activity, errors and exportable reports.</p></article>
- </div>
-</section>
-<section class="panel" id="orderWorkflow">
- <p class="eyebrow">HOW ORDERS SHOULD WORK</p><h2>Order Workflow</h2>
- <div class="steps workflow-steps">
-  <div class="step"><b>01 · Select Service</b>Customer chooses a YouTube or Instagram service.</div>
-  <div class="step"><b>02 · Enter Information</b>Customer enters a public channel/profile URL and required details.</div>
-  <div class="step"><b>03 · Validation</b>Website validates the URL and all required fields.</div>
-  <div class="step"><b>04 · Payment</b>Customer pays through a connected payment gateway; server verifies the transaction.</div>
-  <div class="step"><b>05 · Order Creation</b>Order is created only after successful server-side payment verification.</div>
-  <div class="step"><b>06 · Automatic Processing</b>Eligible orders go to an approved API or internal workflow.</div>
-  <div class="step"><b>07 · Status Updates</b>Customer sees Pending, Processing, Completed or Failed.</div>
- </div>
- <p class="notice">Current site status: service selection and basic URL validation work in the browser. Payment, server-side verification, order database, automatic processing and live status updates are not connected. The current demo intentionally cannot confirm payment or create a real order.</p>
-</section>
 <footer class="footer">© 2026 99 STORE · FREE preview. Prices are sample prices for creative services. No artificial followers, subscribers, likes, views, or guaranteed engagement are sold. No live payment or order processing is connected.</footer>
 </main>
 <div class="processing-overlay" id="processingOverlay" role="status" aria-live="polite" aria-label="Processing">
