@@ -47,7 +47,8 @@ label{font-weight:650}.summary{gap:16px;align-items:center}.summary b{text-align
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 .quantity-summary{padding:14px 16px;margin:12px 0;border:1px solid rgba(120,170,255,.35);border-radius:14px;background:rgba(65,105,180,.10)}.quantity-summary b{font-size:1.2rem;letter-spacing:.04em}.quantity-summary #finalQty{font-variant-numeric:tabular-nums}
 
-.session-timer{display:flex;flex-direction:column;align-items:center;gap:5px;margin:14px 0;padding:16px;border:1px solid rgba(103,232,249,.28);border-radius:14px;background:linear-gradient(135deg,rgba(34,211,238,.09),rgba(139,92,246,.10));text-align:center}.session-timer-label{font-size:11px;font-weight:850;letter-spacing:2px;color:#aab6ca}.session-timer strong{font-size:34px;line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:2px;color:#67e8f9}.session-timer span:last-child{font-size:12px;color:#aab6ca}\n</style></head><body><main class="wrap">
+.session-timer{display:flex;flex-direction:column;align-items:center;gap:5px;margin:14px 0;padding:16px;border:1px solid rgba(103,232,249,.28);border-radius:14px;background:linear-gradient(135deg,rgba(34,211,238,.09),rgba(139,92,246,.10));text-align:center}.session-timer-label{font-size:11px;font-weight:850;letter-spacing:2px;color:#aab6ca}.session-timer strong{font-size:34px;line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:2px;color:#67e8f9}.session-timer span:last-child{font-size:12px;color:#aab6ca}
+</style></head><body><main class="wrap">
 <header class="nav"><div class="logo">99 <span>STORE</span></div><div class="pill">LOW-PRICE CREATOR SERVICES</div></header>
 <section class="hero" id="storeHero"><div class="eyebrow">INDIA'S BUDGET CREATOR STORE</div><h1>Grow More.<br><span class="grad">Pay Less.</span></h1><p class="muted">Affordable creator support: content strategy, profile reviews, and practical growth plans for YouTube and Instagram.</p><button class="btn" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Explore services ↓</button></section>
 <div class="steps" id="storeSteps"><div class="step active" id="s1"><b>01 · Choose</b>Select a service</div><div class="step" id="s2"><b>02 · Details</b>Enter project details</div><div class="step" id="s3"><b>03 · Review</b>Review your request</div></div>
@@ -189,6 +190,7 @@ function initStorePage(){
   document.getElementById('total').textContent='₹'+(order.price*(order.qty||1));
  }
  if(page==='review'){
+  startReviewCountdown();
   document.getElementById('finalService').textContent=order.service;
   document.getElementById('finalQty').textContent=String(Math.min(5,Math.max(1,Number(order.qty)||1)))+'00';
   document.getElementById('finalTotal').textContent='₹'+(order.price*order.qty);
@@ -200,7 +202,19 @@ function initStorePage(){
   window.setTimeout(()=>{loading.hidden=true;success.hidden=true;const popup=document.getElementById('paymentFailedPopup');if(popup)popup.classList.add('active');},1800);
  }
 }
-\nlet reviewTimerInterval=null;\nfunction startReviewCountdown(){\n const display=document.getElementById("reviewCountdown");\n const message=document.getElementById("reviewTimerMessage");\n if(!display)return;\n if(reviewTimerInterval)window.clearInterval(reviewTimerInterval);\n let remaining=300;\n const render=()=>{const minutes=Math.floor(remaining/60);const seconds=remaining%60;display.textContent=String(minutes).padStart(2,"0")+":"+String(seconds).padStart(2,"0");};\n render();\n reviewTimerInterval=window.setInterval(()=>{remaining=Math.max(0,remaining-1);render();if(remaining===0){window.clearInterval(reviewTimerInterval);reviewTimerInterval=null;if(message)message.textContent="Timer completed."; }},1000);\n}\nfunction openPaymentProcessing(){saveOrder();window.location.href=location.pathname+'?page=complete';}
+
+let reviewTimerInterval=null;
+function startReviewCountdown(){
+ const display=document.getElementById("reviewCountdown");
+ const message=document.getElementById("reviewTimerMessage");
+ if(!display)return;
+ if(reviewTimerInterval)window.clearInterval(reviewTimerInterval);
+ let remaining=300;
+ const render=()=>{const minutes=Math.floor(remaining/60);const seconds=remaining%60;display.textContent=String(minutes).padStart(2,"0")+":"+String(seconds).padStart(2,"0");};
+ render();
+ reviewTimerInterval=window.setInterval(()=>{remaining=Math.max(0,remaining-1);render();if(remaining===0){window.clearInterval(reviewTimerInterval);reviewTimerInterval=null;if(message)message.textContent="Timer completed."; }},1000);
+}
+function openPaymentProcessing(){saveOrder();window.location.href=location.pathname+'?page=complete';}
 function previewDone(){
  const status=document.getElementById('status');
  status.textContent='Payment unavailable: no live payment gateway is connected. No payment was verified and no order was created.';
