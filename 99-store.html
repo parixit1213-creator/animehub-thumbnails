@@ -164,15 +164,7 @@ function reviewOrder(){
  let parsed;
  try{parsed=new URL(raw);}catch(e){link.setCustomValidity('Enter a valid full URL starting with https://');link.reportValidity();link.focus();return;}
  if(!['http:','https:'].includes(parsed.protocol)||parsed.username||parsed.password){link.setCustomValidity('Use a valid public http:// or https:// link without login details.');link.reportValidity();link.focus();return;}
- const host=parsed.hostname.toLowerCase().replace(/^www\./,'');
- const isYT=host==='youtube.com'||host.endsWith('.youtube.com')||host==='youtu.be';
- const isIG=host==='instagram.com'||host.endsWith('.instagram.com');
- const needsYT=order.service.startsWith('YouTube');
- const needsIG=order.service.startsWith('Instagram');
- if((needsYT&&!isYT)||(needsIG&&!isIG)){
-  link.setCustomValidity(needsYT?'This service requires a YouTube link.':'This service requires an Instagram link.');
-  link.reportValidity();link.focus();return;
- }
+ // Accept any public social-media or website URL; platform is not restricted by selected service.
  link.setCustomValidity('');
  if(!link.checkValidity()){link.reportValidity();link.focus();return;}
  updateTotal();window.location.href=location.pathname+'?page=review';
