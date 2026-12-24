@@ -154,7 +154,7 @@ jobs:
           const ids = [...html.matchAll(/id="([^"]+)"/g)].map(match => match[1]);
           const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
           if (duplicates.length) throw new Error('Duplicate 99 STORE IDs: ' + [...new Set(duplicates)].join(', '));
-          const requiredIds = ['services','details','checkout','processingOverlay','service','qty','link','notes','total','finalService','finalQty','finalTotal','scanCountdown','paymentProof','proofPreview','proofStatus','qrFallback'];
+          const requiredIds = ['services','details','checkout','completion','processingOverlay','paymentFailedPopup','service','qty','link','notes','total','finalService','finalQty','finalTotal','reviewCountdown','reviewTimerMessage','reviewQrFallback'];
           const missing = requiredIds.filter(id => !ids.includes(id));
           if (missing.length) throw new Error('Missing 99 STORE IDs: ' + missing.join(', '));
           const scriptStart = html.indexOf('<script>');
@@ -163,11 +163,13 @@ jobs:
           const script = html.slice(scriptStart + 8, scriptEnd);
           fs.writeFileSync('/tmp/99-store-script.js', script);
           execFileSync('node', ['--check', '/tmp/99-store-script.js'], { stdio: 'inherit' });
-          for (const fn of ['choose','updateTotal','reviewOrder','showPage','previewPaymentProof','previewDone','startScanCountdown']) {
+          for (const fn of ['choose','updateTotal','reviewOrder','showPage','renderStorePage','initStorePage','startReviewCountdown','openPaymentProcessing']) {
             if (!script.includes('function ' + fn + '(')) throw new Error('Missing function: ' + fn);
           }
           if (html.split('onclick="choose(').length - 1 !== 6) throw new Error('Expected exactly six service selection buttons');
-          if (!script.includes("},1200);")) throw new Error('Service processing delay missing');
+          if (!script.includes("renderStorePage('details',true);")) throw new Error('Service-to-details navigation missing');
+          if (!script.includes("renderStorePage('review',true);")) throw new Error('Details-to-review navigation missing');
+          if (!script.includes("let remaining=300;")) throw new Error('Five-minute review countdown missing');
           if (!html.includes('not for payment') && !html.includes('not a payment QR')) throw new Error('QR disclaimer missing');
           if (html.includes('Payment Successful')) throw new Error('False payment-success message detected');
           console.log('99 STORE HTML, duplicate IDs, page copies, checkout bindings and JavaScript syntax: OK');
