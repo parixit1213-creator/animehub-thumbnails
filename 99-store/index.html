@@ -136,10 +136,10 @@ function initStorePage(){
  const requestedPage=new URLSearchParams(location.search).get('page')||'services';
  const page=['services','details','review','complete'].includes(requestedPage)?requestedPage:'services';
  if(page!=='services'&&!order.service){window.location.replace(location.pathname);return;}
- const ids=['services','details','checkout'];
- ids.forEach((id,i)=>document.getElementById(id).classList.toggle('active',id===(page==='details'?'details':page==='review'?'checkout':'services')));
+ const ids=['services','details','checkout','completion'];
+ ids.forEach(id=>document.getElementById(id).classList.toggle('active',id===(page==='details'?'details':page==='review'?'checkout':page==='complete'?'completion':'services')));
  document.getElementById('storeHero').style.display=page==='services'?'':'none';
- document.getElementById('storeSteps').style.display=page==='services'?'':'none';
+ document.getElementById('storeSteps').style.display=['services','details','review'].includes(page)?'':'none';
  setStep(page==='details'?2:page==='review'?3:1);
  if(page==='details'){
   document.getElementById('service').value=order.service;
@@ -153,6 +153,12 @@ function initStorePage(){
   document.getElementById('finalQty').textContent=String(order.qty*100);
   document.getElementById('finalTotal').textContent='₹'+(order.price*order.qty);
   startScanCountdown();
+ }
+ if(page==='complete'){
+  const loading=document.getElementById('completionLoading');
+  const success=document.getElementById('completionSuccess');
+  loading.hidden=false;success.hidden=true;
+  window.setTimeout(()=>{loading.hidden=true;success.hidden=false;},1800);
  }
 }
 function previewPaymentProof(event){
