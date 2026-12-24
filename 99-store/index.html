@@ -73,7 +73,9 @@ let order={service:'',price:0,qty:1,link:'',notes:''};
 
 function readOrder(){
  try{
-  const raw=window.localStorage.getItem(STORE_KEY);
+  let raw=null;
+  try{raw=window.localStorage.getItem(STORE_KEY);}catch(storageError){}
+  if(!raw){try{raw=window.sessionStorage.getItem(STORE_KEY);}catch(storageError){}}
   if(!raw)return;
   const saved=JSON.parse(raw);
   if(!saved||typeof saved!=='object')return;
@@ -85,8 +87,9 @@ function readOrder(){
  }catch(e){console.warn('Local storage unavailable; this session will continue without saved order data.',e);}
 }
 function saveOrder(){
- try{window.localStorage.setItem(STORE_KEY,JSON.stringify(order));return true;}
- catch(e){console.warn('Could not save order in this browser.',e);return false;}
+ const serialized=JSON.stringify(order);
+ try{window.localStorage.setItem(STORE_KEY,serialized);return true;}
+ catch(e){try{window.sessionStorage.setItem(STORE_KEY,serialized);return true;}catch(sessionError){console.warn('Browser storage is unavailable; navigation may not retain the selected order.',sessionError);return false;}}
 }
 function showPage(n){
  if(n===1){window.location.href=location.pathname;return;}
@@ -151,6 +154,7 @@ function previewPaymentProof(event){
  if(file.size>5*1024*1024){event.target.value='';img.hidden=true;status.textContent='Image must be 5 MB or smaller.';return;}
  const reader=new FileReader();
  reader.onload=()=>{img.src=reader.result;img.hidden=false;status.textContent='Preview ready. Demo mode: image stays in this browser and is not sent.';};
+ reader.onerror=()=>{img.hidden=true;status.textContent='Could not read this image. Please choose another PNG or JPG file.';};
  reader.readAsDataURL(file);
 }
 function previewDone(){const status=document.getElementById('status');status.textContent='Preview complete. No payment was processed and no real order was submitted.';status.setAttribute('role','status');}
