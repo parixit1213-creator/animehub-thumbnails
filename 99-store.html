@@ -34,6 +34,12 @@ label{font-weight:650}.summary{gap:16px;align-items:center}.summary b{text-align
 .paybox{border-color:rgba(103,232,249,.38);background:radial-gradient(circle at 50% 0%,rgba(34,211,238,.08),transparent 65%),#0b1424}
 .notice{line-height:1.65;border:1px solid rgba(252,213,139,.18)}.uploadbox{border-color:rgba(148,163,184,.24)!important}.footer{line-height:1.8}
 .page-view.active{animation:storePageIn .28s ease both}
+.completion-panel{text-align:center;padding:clamp(28px,6vw,56px)}
+.processing-ring{width:62px;height:62px;border:5px solid rgba(148,163,184,.22);border-top-color:var(--b);border-radius:50%;margin:12px auto 22px;animation:storeSpin .85s linear infinite}
+@keyframes storeSpin{to{transform:rotate(360deg)}}
+.complete-mark{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;margin:8px auto 18px;background:rgba(34,211,238,.13);border:1px solid rgba(34,211,238,.45);color:var(--b);font-size:34px;font-weight:900}
+#completionSuccess[hidden],#completionLoading[hidden]{display:none}
+
 @keyframes storePageIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 .processing-overlay{z-index:1000}button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 @media(max-width:760px){.wrap{width:min(100% - 24px,650px)}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{min-height:235px;padding:16px}.steps{gap:8px}.step{padding:11px}}
@@ -62,6 +68,10 @@ label{font-weight:650}.summary{gap:16px;align-items:center}.summary b{text-align
 <p id="proofStatus" class="muted" aria-live="polite">No screenshot selected.</p>
 
 </div><button class="btn" onclick="previewDone()">Finish</button><p id="status" class="muted" aria-live="polite"></p></section>
+<section class="panel page-view completion-panel" id="completion">
+ <div id="completionLoading" aria-live="polite"><div class="processing-ring" aria-hidden="true"></div><p class="eyebrow">PLEASE WAIT</p><h2>Processing…</h2><p class="muted">Completing your preview. Please do not close this page.</p></div>
+ <div id="completionSuccess" hidden><div class="complete-mark" aria-hidden="true">✓</div><p class="eyebrow">PROCESSING COMPLETE</p><h2>Thank You! ✨</h2><p class="muted">Your 99 STORE preview flow is complete.</p><div class="notice" style="text-align:left;margin:20px 0">Demo mode: your screenshot was only previewed in this browser. No payment was verified, no screenshot was uploaded, and no real order was submitted.</div><button class="btn" type="button" onclick="goHome()">Back to Home</button></div>
+ </section>
 <footer class="footer">© 2026 99 STORE · FREE preview. Prices are sample prices for creative services. No artificial followers, subscribers, likes, views, or guaranteed engagement are sold. No live payment or order processing is connected.</footer>
 </main>
 <div class="processing-overlay" id="processingOverlay" role="status" aria-live="polite" aria-label="Processing">
@@ -124,7 +134,7 @@ function startScanCountdown(){const el=document.getElementById("scanCountdown");
 function initStorePage(){
  readOrder();
  const requestedPage=new URLSearchParams(location.search).get('page')||'services';
- const page=['services','details','review'].includes(requestedPage)?requestedPage:'services';
+ const page=['services','details','review','complete'].includes(requestedPage)?requestedPage:'services';
  if(page!=='services'&&!order.service){window.location.replace(location.pathname);return;}
  const ids=['services','details','checkout'];
  ids.forEach((id,i)=>document.getElementById(id).classList.toggle('active',id===(page==='details'?'details':page==='review'?'checkout':'services')));
@@ -157,6 +167,21 @@ function previewPaymentProof(event){
  reader.onerror=()=>{img.hidden=true;status.textContent='Could not read this image. Please choose another PNG or JPG file.';};
  reader.readAsDataURL(file);
 }
-function previewDone(){const status=document.getElementById('status');status.textContent='Preview complete. No payment was processed and no real order was submitted.';status.setAttribute('role','status');}
+function previewDone(){
+ const proof=document.getElementById('paymentProof');
+ const preview=document.getElementById('proofPreview');
+ const status=document.getElementById('status');
+ if(!proof.files||!proof.files.length||preview.hidden||!preview.src){
+  status.textContent='Please select a valid payment screenshot and wait for its preview before finishing.';
+  status.setAttribute('role','status');return;
+ }
+ saveOrder();
+ window.location.href=location.pathname+'?page=complete';
+}
+function goHome(){
+ try{window.localStorage.removeItem(STORE_KEY);}catch(e){}
+ try{window.sessionStorage.removeItem(STORE_KEY);}catch(e){}
+ window.location.href=location.pathname;
+}
 function setStep(n){for(let i=1;i<=3;i++)document.getElementById('s'+i).classList.toggle('active',i===n)}
 initStorePage();</script></body></html>
