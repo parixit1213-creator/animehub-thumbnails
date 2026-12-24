@@ -28,14 +28,44 @@
 <img id="proofPreview" alt="Selected screenshot preview" hidden style="max-width:100%;max-height:280px;object-fit:contain;border-radius:10px;margin-top:10px">
 <p id="proofStatus" class="muted" aria-live="polite">No screenshot selected.</p>
 
-</div><button class="btn" onclick="previewDone()">Finish preview</button><p id="status" class="muted" aria-live="polite"></p></section>
+</div><button class="btn" onclick="previewDone()">Finish</button><p id="status" class="muted" aria-live="polite"></p></section>
 <footer class="footer">© 2026 99 STORE · FREE preview. Prices are sample prices for creative services. No artificial followers, subscribers, likes, views, or guaranteed engagement are sold. No live payment or order processing is connected.</footer>
 </main><script>
-let selected='',unit=0;
-function showPage(n){const ids=['services','details','checkout'];ids.forEach((id,i)=>document.getElementById(id).classList.toggle('active',i===n-1));document.getElementById('storeHero').style.display=n===1?'':'none';document.getElementById('storeSteps').style.display=n===1?'':'none';setStep(n);window.scrollTo({top:0,behavior:'instant'});if(n===3)startScanCountdown();}
-function choose(name,price){selected=name;unit=price;document.getElementById('service').value=name;updateTotal();showPage(2)}
-function updateTotal(){const q=Number(document.getElementById('qty').value);document.getElementById('total').textContent='₹'+(unit*q)}
-function reviewOrder(){if(!selected)return;const q=Number(document.getElementById('qty').value);document.getElementById('finalService').textContent=selected;document.getElementById('finalQty').textContent=q;document.getElementById('finalTotal').textContent='₹'+(unit*q);document.getElementById('status').textContent='';showPage(3)}
+const STORE_KEY='store99Order';
+let order={service:'',price:0,qty:1,link:'',notes:''};
+function readOrder(){try{const saved=JSON.parse(localStorage.getItem(STORE_KEY)||'{}');order={...order,...saved};}catch(e){}}
+function saveOrder(){localStorage.setItem(STORE_KEY,JSON.stringify(order));}
+function showPage(n){
+ const page=n===1?'services':n===2?'details':'review';
+ if(n===1){window.location.href=location.pathname;return;}
+ if(n===2){saveOrder();window.location.href=location.pathname+'?page=details';return;}
+ saveOrder();window.location.href=location.pathname+'?page=review';
+}
+function choose(name,price){order.service=name;order.price=price;order.qty=1;order.link='';order.notes='';saveOrder();window.location.href=location.pathname+'?page=details';}
+function updateTotal(){order.qty=Number(document.getElementById('qty').value);order.link=document.getElementById('link').value;order.notes=document.getElementById('notes').value;saveOrder();document.getElementById('total').textContent='₹'+(order.price*order.qty);}
+function reviewOrder(){if(!order.service)return;updateTotal();window.location.href=location.pathname+'?page=review';}
+function initStorePage(){
+ readOrder();
+ const page=new URLSearchParams(location.search).get('page')||'services';
+ const ids=['services','details','checkout'];
+ ids.forEach((id,i)=>document.getElementById(id).classList.toggle('active',id===(page==='details'?'details':page==='review'?'checkout':'services')));
+ document.getElementById('storeHero').style.display=page==='services'?'':'none';
+ document.getElementById('storeSteps').style.display=page==='services'?'':'none';
+ setStep(page==='details'?2:page==='review'?3:1);
+ if(page==='details'){
+  document.getElementById('service').value=order.service;
+  document.getElementById('qty').value=String(order.qty||1);
+  document.getElementById('link').value=order.link||'';
+  document.getElementById('notes').value=order.notes||'';
+  document.getElementById('total').textContent='₹'+(order.price*(order.qty||1));
+ }
+ if(page==='review'){
+  document.getElementById('finalService').textContent=order.service;
+  document.getElementById('finalQty').textContent=order.qty;
+  document.getElementById('finalTotal').textContent='₹'+(order.price*order.qty);
+  startScanCountdown();
+ }
+}
 function previewPaymentProof(event){
  const file=event.target.files&&event.target.files[0];
  const img=document.getElementById('proofPreview');
@@ -49,4 +79,4 @@ function previewPaymentProof(event){
 }
 function previewDone(){document.getElementById('status').textContent='Preview complete. No payment or real order was submitted.'}
 function setStep(n){for(let i=1;i<=3;i++)document.getElementById('s'+i).classList.toggle('active',i===n)}
-</script><script>let scanTimer=null;function startScanCountdown(){const el=document.getElementById("scanCountdown");if(!el||scanTimer)return;let remaining=300;const render=()=>{const m=String(Math.floor(remaining/60)).padStart(2,"0");const s=String(remaining%60).padStart(2,"0");el.textContent=m+":"+s;};render();scanTimer=setInterval(()=>{if(remaining>0)remaining--;render();if(remaining===0){clearInterval(scanTimer);scanTimer=null;}},1000);}</script></body></html>
+initStorePage();</script><script>function startScanCountdown(){const el=document.getElementById("scanCountdown");if(!el)return;let remaining=300;const render=()=>{el.textContent=String(Math.floor(remaining/60)).padStart(2,"0")+":"+String(remaining%60).padStart(2,"0");};render();const timer=setInterval(()=>{remaining=Math.max(0,remaining-1);render();if(remaining===0)clearInterval(timer);},1000);}</script></body></html>
