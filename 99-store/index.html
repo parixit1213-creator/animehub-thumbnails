@@ -44,6 +44,7 @@ function showPage(n){
 function choose(name,price){order.service=name;order.price=price;order.qty=1;order.link='';order.notes='';saveOrder();window.location.href=location.pathname+'?page=details';}
 function updateTotal(){order.qty=Number(document.getElementById('qty').value);order.link=document.getElementById('link').value;order.notes=document.getElementById('notes').value;saveOrder();document.getElementById('total').textContent='₹'+(order.price*order.qty);}
 function reviewOrder(){if(!order.service)return;updateTotal();window.location.href=location.pathname+'?page=review';}
+function startScanCountdown(){const el=document.getElementById("scanCountdown");if(!el)return;let remaining=300;const render=()=>{el.textContent=String(Math.floor(remaining/60)).padStart(2,"0")+":"+String(remaining%60).padStart(2,"0");};render();const timer=setInterval(()=>{remaining=Math.max(0,remaining-1);render();if(remaining===0)clearInterval(timer);},1000);}
 function initStorePage(){
  readOrder();
  const page=new URLSearchParams(location.search).get('page')||'services';
@@ -79,4 +80,4 @@ function previewPaymentProof(event){
 }
 function previewDone(){document.getElementById('status').textContent='Preview complete. No payment or real order was submitted.'}
 function setStep(n){for(let i=1;i<=3;i++)document.getElementById('s'+i).classList.toggle('active',i===n)}
-initStorePage();</script><script>function startScanCountdown(){const el=document.getElementById("scanCountdown");if(!el)return;let remaining=300;const render=()=>{el.textContent=String(Math.floor(remaining/60)).padStart(2,"0")+":"+String(remaining%60).padStart(2,"0");};render();const timer=setInterval(()=>{remaining=Math.max(0,remaining-1);render();if(remaining===0)clearInterval(timer);},1000);}</script></body></html>
+initStorePage();</script></body></html>
