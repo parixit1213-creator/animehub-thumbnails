@@ -329,7 +329,6 @@ function previewDone(){
 function goHome(){
  try{window.localStorage.removeItem(STORE_KEY);}catch(e){}
  try{window.sessionStorage.removeItem(STORE_KEY);}catch(e){}
- order={service:'',price:0,qty:1,metric:'Views',link:'',notes:'',screenshotData:'',screenshotName:''};
  navigateWithProcessing('services','Returning to 99 STORE…',650);
 }
 function setStep(n){for(let i=1;i<=3;i++)document.getElementById('s'+i).classList.toggle('active',i===n)}
