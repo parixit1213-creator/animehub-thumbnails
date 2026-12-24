@@ -71,7 +71,7 @@ label{font-weight:650}.summary{gap:16px;align-items:center}.summary b{text-align
 </div><button class="btn" onclick="previewDone()">Finish</button><p id="status" class="muted" aria-live="polite"></p></section>
 <section class="panel page-view completion-panel" id="completion">
  <div id="completionLoading" aria-live="polite"><div class="processing-ring" aria-hidden="true"></div><p class="eyebrow">PLEASE WAIT</p><h2>Processing…</h2><p class="muted">Completing your preview. Please do not close this page.</p></div>
- <div id="completionSuccess" hidden><div class="complete-mark" aria-hidden="true">✓</div><p class="eyebrow">PROCESSING COMPLETE</p><h2>Thank You! ✨</h2><p class="muted">Your 99 STORE preview flow is complete.</p><div class="notice" style="text-align:left;margin:20px 0">Thanks For Visiting</div><button class="btn" type="button" onclick="goHome()">Back to Home</button></div>
+ <div id="completionSuccess" hidden><div class="complete-mark" aria-hidden="true" style="color:#f87171;border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.12)">!</div><p class="eyebrow" style="color:#f87171">PAYMENT STATUS</p><h2>Payment Failed</h2><p class="muted">Payment not verified. This store does not have a live payment gateway connected, so your payment cannot be confirmed and no order has been placed.</p><div class="notice" style="text-align:left;margin:20px 0">Thanks For Visiting</div><button class="btn" type="button" onclick="goHome()">Back to Home</button></div>
  </section>
 <section class="panel" id="customerSupport" style="text-align:center;margin-top:28px">
  <p class="eyebrow">WE'RE HERE TO HELP</p>
@@ -181,13 +181,6 @@ function previewPaymentProof(event){
  reader.readAsDataURL(file);
 }
 function previewDone(){
- const proof=document.getElementById('paymentProof');
- const preview=document.getElementById('proofPreview');
- const status=document.getElementById('status');
- if(!proof.files||!proof.files.length||preview.hidden||!preview.src){
-  status.textContent='Please select a valid payment screenshot and wait for its preview before finishing.';
-  status.setAttribute('role','status');return;
- }
  saveOrder();
  window.location.href=location.pathname+'?page=complete';
 }
